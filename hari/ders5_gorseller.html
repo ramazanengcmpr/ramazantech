@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hafta 2 · 2. Ders · Görseller</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#16202f;--quiet:#5b6577;--edge:#a9b1be;--tint:#eef1f5;--line:#e3e6eb;--acc:#2f6fdb;--accbg:rgba(47,111,219,.14);--warn:#c46a12;--warnbg:rgba(196,106,18,.14);--ok:#1d8a5c;--okbg:rgba(29,138,92,.13)}
+@media (prefers-color-scheme:dark){:root{--bg:#0f141c;--card:#171e29;--ink:#e6ebf3;--quiet:#9aa5b6;--edge:#5d6878;--tint:#222b38;--line:#2a3340;--acc:#7ea6ff;--accbg:rgba(126,166,255,.18);--warn:#f0a35a;--warnbg:rgba(240,163,90,.18);--ok:#5fd0a0;--okbg:rgba(95,208,160,.16)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 60px;display:flex;flex-direction:column;gap:24px}
+h1{margin:0;font-size:1.6rem}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+h2{margin:0 0 10px;font-size:1.2rem}
+svg{width:100%;height:auto;display:block}
+svg text{font-family:"Segoe UI",system-ui,-apple-system,sans-serif}
+.i{fill:var(--ink)}.q{fill:var(--quiet)}.b{font-weight:600}
+.box{fill:var(--card);stroke:var(--edge);stroke-width:1.25}
+.tint{fill:var(--tint);stroke:var(--edge);stroke-width:1}
+.acc{fill:var(--accbg);stroke:var(--acc);stroke-width:2}
+.warn{fill:var(--warnbg);stroke:var(--warn);stroke-width:2}
+.ok{fill:var(--okbg);stroke:var(--ok);stroke-width:2}
+.ln{fill:none;stroke:var(--edge);stroke-width:1.25}
+.dash{stroke-dasharray:4 4}
+.ah{fill:var(--edge)}
+</style>
+</head>
+<body>
+<main>
+<h1>Hafta 2 · 2. Ders</h1>
+
+<section>
+<h2>1. Bir bankada IT nasıl örgütlenir</h2>
+<svg viewBox="0 0 960 420" role="img" aria-label="Bir bankada IT organizasyonu" font-size="13">
+<rect class="box" x="400" y="16" width="160" height="44" rx="8"/><text class="i b" x="480" y="44" text-anchor="middle">Genel Müdür</text>
+<path class="ln" d="M480 60V86M120 86H875M120 86V108M380 86V108M565 86V108M725 86V108M875 86V108"/>
+<rect class="box" x="20" y="108" width="200" height="56" rx="8"/><text class="i b" x="120" y="131" text-anchor="middle">İş birimleri</text><text class="q" x="120" y="150" text-anchor="middle" font-size="11.5">bireysel, kurumsal, kredi</text>
+<rect class="acc" x="290" y="108" width="180" height="56" rx="8"/><text class="i b" x="380" y="131" text-anchor="middle">CIO</text><text class="q" x="380" y="150" text-anchor="middle" font-size="11.5">IT'nin tamamı, bütçe</text>
+<rect class="box" x="490" y="108" width="150" height="56" rx="8"/><text class="i b" x="565" y="131" text-anchor="middle">CDO</text><text class="q" x="565" y="150" text-anchor="middle" font-size="11.5">veri ve analitik</text>
+<rect class="warn" x="660" y="108" width="130" height="56" rx="8"/><text class="i b" x="725" y="131" text-anchor="middle">CISO</text><text class="q" x="725" y="150" text-anchor="middle" font-size="11.5">bilgi güvenliği</text>
+<rect class="warn" x="810" y="108" width="130" height="56" rx="8"/><text class="i b" x="875" y="131" text-anchor="middle">Risk ve uyum</text><text class="q" x="875" y="150" text-anchor="middle" font-size="11.5">BDDK, KVKK, denetim</text>
+<path class="ln" d="M380 164V198M93 198H873M93 198V224M249 198V224M405 198V224M561 198V224M717 198V224M873 198V224"/>
+<rect class="box" x="20" y="224" width="146" height="60" rx="8"/><text class="i b" x="93" y="248" text-anchor="middle">Kurumsal mimari</text><text class="q" x="93" y="267" text-anchor="middle" font-size="11">hedef mimari, standart</text>
+<rect class="box" x="176" y="224" width="146" height="60" rx="8"/><text class="i b" x="249" y="248" text-anchor="middle">Uygulama geliştirme</text><text class="q" x="249" y="267" text-anchor="middle" font-size="11">mobil, core banking</text>
+<rect class="acc" x="332" y="224" width="146" height="60" rx="8"/><text class="i b" x="405" y="248" text-anchor="middle">Altyapı ve operasyon</text><text class="q" x="405" y="267" text-anchor="middle" font-size="11">VMware, sunucu, ağ</text>
+<rect class="acc" x="488" y="224" width="146" height="60" rx="8"/><text class="i b" x="561" y="248" text-anchor="middle">Platform / cloud</text><text class="q" x="561" y="267" text-anchor="middle" font-size="11">OpenShift, DevOps</text>
+<rect class="box" x="644" y="224" width="146" height="60" rx="8"/><text class="i b" x="717" y="248" text-anchor="middle">Veritabanı (DBA)</text><text class="q" x="717" y="267" text-anchor="middle" font-size="11">Db2, Oracle, yedek</text>
+<rect class="box" x="800" y="224" width="140" height="60" rx="8"/><text class="i b" x="870" y="248" text-anchor="middle">Entegrasyon</text><text class="q" x="870" y="267" text-anchor="middle" font-size="11">API, Kafka</text>
+<text class="q b" x="20" y="322" font-size="12">Masaya sık gelen diğer ekipler</text>
+<rect class="warn" x="20" y="334" width="300" height="56" rx="8"/><text class="i b" x="170" y="357" text-anchor="middle">Satın alma ve lisans yönetimi</text><text class="q" x="170" y="376" text-anchor="middle" font-size="11.5">sözleşme, fiyat, lisans uyumu</text>
+<rect class="tint" x="340" y="334" width="290" height="56" rx="8"/><text class="i b" x="485" y="357" text-anchor="middle">Servis masası ve NOC</text><text class="q" x="485" y="376" text-anchor="middle" font-size="11.5">7/24 izleme, arıza kaydı</text>
+<rect class="tint" x="650" y="334" width="290" height="56" rx="8"/><text class="i b" x="795" y="357" text-anchor="middle">Test ve sürüm yönetimi</text><text class="q" x="795" y="376" text-anchor="middle" font-size="11.5">yeni sürümleri test eder, canlıya alır</text>
+<rect class="acc" x="20" y="400" width="14" height="10" rx="2"/><text class="q" x="40" y="409" font-size="11">VMware ve OpenShift konusunun asıl muhatabı</text>
+<rect class="warn" x="330" y="400" width="14" height="10" rx="2"/><text class="q" x="350" y="409" font-size="11">veto edebilir</text>
+</svg>
+</section>
+
+<section>
+<h2>2. Yeni bir projenin yolculuğu</h2>
+<svg viewBox="0 0 960 250" role="img" aria-label="Yeni bir projenin IT içindeki yolculuğu" font-size="13">
+<defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box" x="20" y="20" width="210" height="72" rx="8"/><text class="i b" x="125" y="46" text-anchor="middle">1 · İş birimi</text><text class="q" x="125" y="66" text-anchor="middle" font-size="11.5">ihtiyacı söyler</text>
+<rect class="box" x="266" y="20" width="210" height="72" rx="8"/><text class="i b" x="371" y="46" text-anchor="middle">2 · Kurumsal mimari</text><text class="q" x="371" y="66" text-anchor="middle" font-size="11.5">çözüm mimariye uyuyor mu?</text>
+<rect class="warn" x="512" y="20" width="210" height="72" rx="8"/><text class="i b" x="617" y="46" text-anchor="middle">3 · Güvenlik</text><text class="q" x="617" y="66" text-anchor="middle" font-size="11.5">risk ve regülasyon onayı</text>
+<rect class="warn" x="758" y="20" width="182" height="72" rx="8"/><text class="i b" x="849" y="46" text-anchor="middle">4 · Satın alma</text><text class="q" x="849" y="66" text-anchor="middle" font-size="11.5">teklif, sözleşme</text>
+<rect class="box" x="758" y="150" width="182" height="72" rx="8"/><text class="i b" x="849" y="176" text-anchor="middle">5 · Uygulama ekibi</text><text class="q" x="849" y="196" text-anchor="middle" font-size="11.5">geliştirir, uyarlar</text>
+<rect class="acc" x="512" y="150" width="210" height="72" rx="8"/><text class="i b" x="617" y="176" text-anchor="middle">6 · Altyapı, platform, DBA</text><text class="q" x="617" y="196" text-anchor="middle" font-size="11.5">ortamı kurar</text>
+<rect class="box" x="266" y="150" width="210" height="72" rx="8"/><text class="i b" x="371" y="176" text-anchor="middle">7 · Test</text><text class="q" x="371" y="196" text-anchor="middle" font-size="11.5">dev → test → prod</text>
+<rect class="ok" x="20" y="150" width="210" height="72" rx="8"/><text class="i b" x="125" y="176" text-anchor="middle">8 · Operasyon</text><text class="q" x="125" y="196" text-anchor="middle" font-size="11.5">canlıda 7/24 çalıştırır</text>
+<path class="ln" d="M230 56H264" marker-end="url(#a2)"/><path class="ln" d="M476 56H510" marker-end="url(#a2)"/><path class="ln" d="M722 56H756" marker-end="url(#a2)"/>
+<path class="ln" d="M849 92V148" marker-end="url(#a2)"/>
+<path class="ln" d="M758 186H724" marker-end="url(#a2)"/><path class="ln" d="M512 186H478" marker-end="url(#a2)"/><path class="ln" d="M266 186H232" marker-end="url(#a2)"/>
+</svg>
+</section>
+
+<section>
+<h2>3. Toplantıda kim ne yapar</h2>
+<svg viewBox="0 0 960 300" role="img" aria-label="Karar verir, etkiler, kullanır, veto eder" font-size="13">
+<rect class="acc" x="20" y="16" width="450" height="124" rx="10"/>
+<text class="i b" x="40" y="46" font-size="16">Karar verir</text>
+<text class="i" x="40" y="72">CIO, bütçe sahibi iş birimi</text>
+<text class="q" x="40" y="104" font-size="12">Sorusu: Bu yatırım neyi çözüyor,</text>
+<text class="q" x="40" y="122" font-size="12">ne zaman karşılığını verir?</text>
+<rect class="box" x="490" y="16" width="450" height="124" rx="10"/>
+<text class="i b" x="510" y="46" font-size="16">Etkiler</text>
+<text class="i" x="510" y="72">Kurumsal mimar, altyapı müdürü</text>
+<text class="q" x="510" y="104" font-size="12">Sorusu: Mimarimize ve ekibimize uyuyor mu?</text>
+<rect class="ok" x="20" y="160" width="450" height="124" rx="10"/>
+<text class="i b" x="40" y="190" font-size="16">Kullanır</text>
+<text class="i" x="40" y="216">Platform ekibi, DBA, geliştiriciler</text>
+<text class="q" x="40" y="248" font-size="12">Sorusu: İşimizi kolaylaştırıyor mu,</text>
+<text class="q" x="40" y="266" font-size="12">öğrenmesi ne kadar sürer?</text>
+<rect class="warn" x="490" y="160" width="450" height="124" rx="10"/>
+<text class="i b" x="510" y="190" font-size="16">Veto edebilir</text>
+<text class="i" x="510" y="216">CISO, satın alma, risk ve uyum</text>
+<text class="q" x="510" y="248" font-size="12">Sorusu: Güvenli mi, regülasyona uygun mu,</text>
+<text class="q" x="510" y="266" font-size="12">sözleşme şartları uygun mu?</text>
+</svg>
+</section>
+
+<section>
+<h2>4. Senaryo: bugünkü durum</h2>
+<svg viewBox="0 0 960 300" role="img" aria-label="Bugün: iki veri merkezinde VMware" font-size="13">
+<defs><pattern id="hosts" width="38" height="34" patternUnits="userSpaceOnUse"><rect x="3" y="3" width="32" height="26" rx="4" fill="var(--tint)" stroke="var(--edge)"/></pattern></defs>
+<rect class="box" x="20" y="16" width="440" height="200" rx="10"/>
+<text class="i b" x="40" y="42">Veri merkezi 1</text>
+<rect class="acc" x="40" y="56" width="400" height="32" rx="6"/><text class="i" x="240" y="77" text-anchor="middle" font-size="12">vCenter · VMware cluster</text>
+<rect x="40" y="100" width="380" height="68" fill="url(#hosts)"/>
+<text class="i b" x="40" y="198">20 host · yaklaşık 450 VM</text>
+<rect class="box" x="500" y="16" width="440" height="200" rx="10"/>
+<text class="i b" x="520" y="42">Veri merkezi 2</text>
+<rect class="acc" x="520" y="56" width="400" height="32" rx="6"/><text class="i" x="720" y="77" text-anchor="middle" font-size="12">vCenter · VMware cluster</text>
+<rect x="534" y="100" width="380" height="68" fill="url(#hosts)"/>
+<text class="i b" x="520" y="198">20 host · yaklaşık 450 VM</text>
+<rect class="tint" x="20" y="232" width="560" height="52" rx="8"/>
+<text class="i" x="36" y="254" font-size="12">Çoğu eski uygulama: Windows sunucular, Oracle, paket yazılımlar</text>
+<text class="i" x="36" y="272" font-size="12">Yeni mobil projeler container olarak geliştiriliyor</text>
+<rect class="warn" x="600" y="232" width="340" height="52" rx="8"/>
+<text class="i b" x="770" y="254" text-anchor="middle" font-size="12">Broadcom sonrası VMware faturası</text>
+<text class="i" x="770" y="272" text-anchor="middle" font-size="12">yaklaşık 3 katına çıktı</text>
+</svg>
+</section>
+
+<section>
+<h2>5. Senaryo: hedefe nasıl gidilir</h2>
+<svg viewBox="0 0 960 320" role="img" aria-label="VMware'den OpenShift'e adım adım geçiş" font-size="13">
+<defs><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+<text class="i b" x="160" y="24" text-anchor="middle" font-size="15">Bugün</text>
+<text class="i b" x="480" y="24" text-anchor="middle" font-size="15">1. aşama</text>
+<text class="i b" x="800" y="24" text-anchor="middle" font-size="15">Hedef</text>
+<rect class="tint" x="40" y="40" width="240" height="220" rx="10"/>
+<text class="i b" x="160" y="140" text-anchor="middle">VMware</text><text class="q" x="160" y="160" text-anchor="middle" font-size="12">900 VM</text>
+<path class="ln" d="M290 150H350" marker-end="url(#a5)"/>
+<rect class="tint" x="360" y="40" width="240" height="90" rx="10"/>
+<text class="i b" x="480" y="80" text-anchor="middle">VMware (küçülüyor)</text><text class="q" x="480" y="100" text-anchor="middle" font-size="12">örnek: 600 VM</text>
+<rect class="acc" x="360" y="140" width="240" height="120" rx="10"/>
+<text class="i b" x="480" y="164" text-anchor="middle">OpenShift</text>
+<rect class="box" x="376" y="176" width="100" height="70" rx="6"/><text class="i" x="426" y="204" text-anchor="middle" font-size="11.5">Yeni mobil</text><text class="i" x="426" y="220" text-anchor="middle" font-size="11.5">uygulamalar</text><text class="q" x="426" y="236" text-anchor="middle" font-size="11">container</text>
+<rect class="warn" x="484" y="176" width="100" height="70" rx="6"/><text class="i" x="534" y="204" text-anchor="middle" font-size="11.5">Taşınan</text><text class="i" x="534" y="220" text-anchor="middle" font-size="11.5">eski VM'ler</text><text class="q" x="534" y="236" text-anchor="middle" font-size="11">örnek: 300 VM</text>
+<path class="ln" d="M610 150H670" marker-end="url(#a5)"/>
+<rect class="acc" x="680" y="40" width="240" height="220" rx="10"/>
+<text class="i b" x="800" y="68" text-anchor="middle">OpenShift</text>
+<rect class="box" x="696" y="84" width="208" height="70" rx="6"/><text class="i" x="800" y="114" text-anchor="middle" font-size="12">Container'lar</text><text class="q" x="800" y="134" text-anchor="middle" font-size="11">yeni ve modernleşen uygulamalar</text>
+<rect class="warn" x="696" y="166" width="208" height="76" rx="6"/><text class="i" x="800" y="196" text-anchor="middle" font-size="12">VM'ler</text><text class="q" x="800" y="216" text-anchor="middle" font-size="11">OpenShift Virtualization</text>
+<text class="q" x="480" y="296" text-anchor="middle" font-size="12">Her şey bir gecede taşınmaz; VMware sözleşmesi yenilenmeden önce ilk aşama netleşir</text>
+</svg>
+</section>
+
+<section>
+<h2>6. Senaryo: masadaki kişiler</h2>
+<svg viewBox="0 0 960 330" role="img" aria-label="Toplantıdaki kişiler, ilgilendikleri ve sorulacak sorular" font-size="13">
+<rect class="acc" x="20" y="10" width="300" height="146" rx="10"/>
+<text class="i b" x="36" y="38" font-size="15">CIO</text><text class="q" x="36" y="60" font-size="11.5">Karar verir</text>
+<text class="i" x="36" y="86" font-size="12">İlgilendiği: maliyet, kesintisizlik</text>
+<text class="q" x="36" y="114" font-size="12">Soru: Hangi hizmetler hiç kesintiye</text>
+<text class="q" x="36" y="132" font-size="12">uğramamalı?</text>
+<rect class="box" x="330" y="10" width="300" height="146" rx="10"/>
+<text class="i b" x="346" y="38" font-size="15">Altyapı müdürü</text><text class="q" x="346" y="60" font-size="11.5">Etkiler</text>
+<text class="i" x="346" y="86" font-size="12">İlgilendiği: VMware ortamı, geçiş zahmeti</text>
+<text class="q" x="346" y="114" font-size="12">Soru: Kaç host, kaç VM var,</text>
+<text class="q" x="346" y="132" font-size="12">içlerinde ne çalışıyor?</text>
+<rect class="ok" x="640" y="10" width="300" height="146" rx="10"/>
+<text class="i b" x="656" y="38" font-size="15">Platform ekibi lideri</text><text class="q" x="656" y="60" font-size="11.5">Kullanır</text>
+<text class="i" x="656" y="86" font-size="12">İlgilendiği: Kubernetes yönetimi, otomasyon</text>
+<text class="q" x="656" y="114" font-size="12">Soru: Bugün container'ları nasıl</text>
+<text class="q" x="656" y="132" font-size="12">yönetiyorsunuz?</text>
+<rect class="ok" x="20" y="172" width="300" height="146" rx="10"/>
+<text class="i b" x="36" y="200" font-size="15">Uygulama sahibi</text><text class="q" x="36" y="222" font-size="11.5">Kullanır</text>
+<text class="i" x="36" y="248" font-size="12">İlgilendiği: uygulaması kesintisiz çalışsın</text>
+<text class="q" x="36" y="276" font-size="12">Soru: Uygulamanız hangi VM'lerde,</text>
+<text class="q" x="36" y="294" font-size="12">ne zaman bakım yapılabilir?</text>
+<rect class="warn" x="330" y="172" width="300" height="146" rx="10"/>
+<text class="i b" x="346" y="200" font-size="15">CISO</text><text class="q" x="346" y="222" font-size="11.5">Veto edebilir</text>
+<text class="i" x="346" y="248" font-size="12">İlgilendiği: güvenlik, BDDK denetimi</text>
+<text class="q" x="346" y="276" font-size="12">Soru: Yeni platformda hangi güvenlik</text>
+<text class="q" x="346" y="294" font-size="12">kontrollerini görmek istiyorsunuz?</text>
+<rect class="warn" x="640" y="172" width="300" height="146" rx="10"/>
+<text class="i b" x="656" y="200" font-size="15">Satın alma</text><text class="q" x="656" y="222" font-size="11.5">Veto edebilir</text>
+<text class="i" x="656" y="248" font-size="12">İlgilendiği: sözleşme, fiyat</text>
+<text class="q" x="656" y="276" font-size="12">Soru: VMware sözleşmesi ne zaman</text>
+<text class="q" x="656" y="294" font-size="12">yenileniyor?</text>
+</svg>
+</section>
+</main>
+</body>
+</html>
