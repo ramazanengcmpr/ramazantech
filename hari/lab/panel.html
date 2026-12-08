@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini Banka Lab</title>
+<style>
+  :root {
+    --bg: #0f1420; --kart: #182032; --kart2: #1f2940; --cizgi: #2c3854; --yazi: #e7ecf5; --soluk: #93a0ba;
+    --mavi: #5b9dff; --yesil: #3ccf8e; --kirmizi: #ff6b6b; --sari: #f5c451; --mor: #b48cff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--yazi); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { padding: 18px 24px 0; }
+  h1 { margin: 0 0 4px; font-size: 22px; }
+  header p { margin: 0; color: var(--soluk); }
+  nav { display: flex; gap: 8px; padding: 16px 24px; flex-wrap: wrap; border-bottom: 1px solid var(--cizgi); }
+  nav button { background: var(--kart); color: var(--yazi); border: 1px solid var(--cizgi); padding: 10px 16px; border-radius: 10px; cursor: pointer; font-size: 15px; }
+  nav button.secili { background: var(--mavi); border-color: var(--mavi); color: #fff; }
+  main { padding: 20px 24px 40px; }
+  section { display: none; }
+  section.secili { display: block; }
+  .aciklama { color: var(--soluk); margin: 0 0 16px; max-width: 900px; }
+  .izgara { display: grid; gap: 16px; }
+  .iki { grid-template-columns: 1fr 1fr; }
+  .uc { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 900px) { .iki, .uc { grid-template-columns: 1fr; } }
+  .kart { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 14px; padding: 16px; }
+  .kart h3 { margin: 0 0 10px; font-size: 16px; }
+  .hesap { display: flex; justify-content: space-between; padding: 10px 12px; background: var(--kart2); border-radius: 10px; margin-bottom: 8px; }
+  .hesap b { font-variant-numeric: tabular-nums; }
+  .btn { background: var(--kart2); color: var(--yazi); border: 1px solid var(--cizgi); padding: 9px 14px; border-radius: 9px; cursor: pointer; margin: 0 6px 8px 0; font-size: 14px; }
+  .btn:hover { border-color: var(--mavi); }
+  .btn.ana { background: var(--mavi); border-color: var(--mavi); color: #fff; }
+  .btn.tehlike { border-color: var(--kirmizi); color: var(--kirmizi); }
+  input, select, textarea { background: var(--kart2); color: var(--yazi); border: 1px solid var(--cizgi); border-radius: 8px; padding: 8px 10px; font: inherit; }
+  textarea { width: 100%; min-height: 220px; font-size: 13px; }
+  .satir { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+  pre { background: #0a0e17; border: 1px solid var(--cizgi); border-radius: 10px; padding: 12px; margin: 6px 0 0; white-space: pre-wrap; word-break: break-word; font-size: 13px; }
+  .etiket { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 99px; background: var(--kart2); color: var(--soluk); margin-right: 6px; }
+  .kod { font-weight: 700; padding: 2px 10px; border-radius: 8px; }
+  .k2 { background: rgba(60,207,142,.15); color: var(--yesil); }
+  .k4 { background: rgba(255,107,107,.15); color: var(--kirmizi); }
+  .not { font-size: 13px; color: var(--soluk); margin-top: 8px; }
+  .akis { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .kutu { background: var(--kart2); border: 1px solid var(--cizgi); border-radius: 10px; padding: 8px 12px; }
+  .ok { color: var(--soluk); }
+  .defter { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; min-height: 92px; }
+  .olay { min-width: 130px; background: var(--kart2); border: 1px solid var(--cizgi); border-left: 4px solid var(--mor); border-radius: 10px; padding: 8px 10px; font-size: 13px; }
+  .olay .no { color: var(--mor); font-weight: 700; }
+  .cikti { font-size: 13px; padding: 6px 8px; border-radius: 8px; background: var(--kart2); margin-bottom: 6px; }
+  .cikti.alarm { background: rgba(255,107,107,.15); color: #ffb3b3; }
+  .durum { font-size: 12px; padding: 2px 8px; border-radius: 99px; }
+  .acik { background: rgba(60,207,142,.15); color: var(--yesil); }
+  .kapali { background: rgba(255,107,107,.15); color: var(--kirmizi); }
+  .bar { height: 8px; background: var(--kart2); border-radius: 99px; overflow: hidden; margin-top: 6px; }
+  .bar i { display: block; height: 100%; background: var(--mavi); }
+  .adim { color: var(--sari); font-weight: 700; font-size: 13px; letter-spacing: .04em; margin: 14px 0 6px; }
+  .cevap { background: rgba(60,207,142,.1); border: 1px solid rgba(60,207,142,.4); border-radius: 10px; padding: 12px; }
+  .cevap.yok { background: rgba(245,196,81,.1); border-color: rgba(245,196,81,.4); }
+  .arac { background: var(--kart2); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
+  .arac code { color: var(--mavi); }
+  .sohbet { display: flex; flex-direction: column; gap: 8px; }
+  .mesaj { padding: 10px 12px; border-radius: 12px; max-width: 90%; font-size: 14px; white-space: pre-wrap; }
+  .kullanici { align-self: flex-end; background: var(--mavi); color: #fff; }
+  .ajan { align-self: flex-start; background: var(--kart2); }
+  .sistem { align-self: center; background: transparent; color: var(--soluk); font-size: 13px; }
+  .onay { border: 1px solid var(--sari); background: rgba(245,196,81,.1); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Mini Banka Lab</h1>
+  <p>Hari için uygulamalı ders · API, event, RAG, MCP · @ramazantech</p>
+</header>
+<nav>
+  <button data-sekme="api" class="secili">1 · API</button>
+  <button data-sekme="event">2 · Event (Confluent mantığı)</button>
+  <button data-sekme="rag">3 · RAG</button>
+  <button data-sekme="mcp">4 · MCP</button>
+</nav>
+<main>
+
+<section id="api" class="secili">
+  <p class="aciklama">Mobil uygulamanın bankaya yaptığı istekleri burada biz yapıyoruz. Soldaki butonlara bas, sağda giden isteği ve gelen cevabı gör.</p>
+  <div class="izgara iki">
+    <div>
+      <div class="kart">
+        <h3>Hesaplar (arkadaki veritabanı)</h3>
+        <div id="hesaplar"></div>
+      </div>
+      <div class="kart" style="margin-top:16px">
+        <h3>İstek gönder</h3>
+        <div class="satir">
+          <button class="btn ana" onclick="bakiye('TR001', true)">Bakiye sor (TR001)</button>
+          <button class="btn tehlike" onclick="bakiye('TR001', false)">Anahtarsız dene</button>
+          <button class="btn tehlike" onclick="bakiye('TR999', true)">Olmayan hesap (TR999)</button>
+        </div>
+        <div class="satir">
+          <select id="kaynak"><option>TR001</option><option>TR002</option><option selected>TR003</option></select>
+          <span class="ok">→</span>
+          <select id="hedef"><option>TR001</option><option selected>TR002</option><option>TR003</option></select>
+          <input id="tutar" type="number" value="200" style="width:110px"> TL
+          <button class="btn ana" onclick="havale()">Havale yap</button>
+        </div>
+        <p class="not">Swagger ekranı için adresin sonuna /docs ekle. Yazılımcıların gördüğü API dokümanı orası.</p>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Giden istek</h3>
+      <pre id="istek">Henüz istek yok.</pre>
+      <h3 style="margin-top:14px">Gelen cevap <span id="kod"></span></h3>
+      <pre id="cevap">-</pre>
+      <p class="not" id="kodAciklama"></p>
+    </div>
+  </div>
+</section>
+
+<section id="event">
+  <p class="aciklama">Her havale bir event olarak deftere (topic) yazılır. Üç ayrı sistem bu defteri kendi hızında okur. API onları beklemez. Bir sistemi durdur, havale yap, sonra tekrar başlat: kaldığı yerden devam eder.</p>
+  <div class="akis">
+    <span class="kutu">API (producer)</span><span class="ok">→</span>
+    <span class="kutu" style="border-color:var(--mor)">topic: havaleler</span><span class="ok">→</span>
+    <span class="kutu">fraud · sms · rapor (consumer)</span>
+  </div>
+  <div class="kart">
+    <div class="satir" style="justify-content:space-between">
+      <h3 style="margin:0">Topic: havaleler <span class="etiket">event'ler okununca silinmez</span></h3>
+      <span>
+        <button class="btn ana" onclick="hizliHavale(250)">Küçük havale</button>
+        <button class="btn" onclick="ucHavale()">Arka arkaya 3 havale</button>
+        <button class="btn tehlike" onclick="hizliHavale(12000)">12.000 TL havale</button>
+      </span>
+    </div>
+    <div class="defter" id="defter"></div>
+  </div>
+  <div class="izgara uc" style="margin-top:16px" id="tuketiciler"></div>
+</section>
+
+<section id="rag">
+  <p class="aciklama">Çalışan asistanı bankanın yönetmeliklerinden cevap veriyor. Bir soru sor ve üç adımı izle: önce ilgili parçaları bulur, sonra modele gidecek prompt'u kurar, sonra cevap verir.</p>
+  <div class="izgara iki">
+    <div class="kart">
+      <h3>Soru sor</h3>
+      <div class="satir">
+        <input id="soru" style="flex:1; min-width:220px" value="Yurt dışı harcırah limiti ne kadar?">
+        <button class="btn ana" onclick="sor()">Sor</button>
+      </div>
+      <div class="satir">
+        <button class="btn" onclick="hazirSoru('Kart kaybolursa ne yapmalıyım?')">Kart kaybolursa?</button>
+        <button class="btn" onclick="hazirSoru('Haftada kaç gün evden çalışabilirim?')">Evden çalışma</button>
+        <button class="btn tehlike" onclick="hazirSoru('Kantinde yemek kaç lira?')">Belgede olmayan soru</button>
+      </div>
+      <div id="ragSonuc"></div>
+    </div>
+    <div class="kart">
+      <h3>Belgeyi değiştir</h3>
+      <div class="satir">
+        <select id="belgeSec" onchange="belgeYukle()">
+          <option>harcirah_yonetmeligi.md</option><option>kredi_karti_ucretleri.md</option><option>uzaktan_calisma.md</option>
+        </select>
+        <button class="btn ana" onclick="belgeKaydet()">Kaydet ve yeniden indeksle</button>
+      </div>
+      <textarea id="belge"></textarea>
+      <p class="not" id="belgeNot">Bir sayıyı değiştir, kaydet, aynı soruyu tekrar sor. Model yeniden eğitilmedi, sadece belge değişti.</p>
+    </div>
+  </div>
+</section>
+
+<section id="mcp">
+  <p class="aciklama">Bir yapay zekâ ajanı bankanın sistemlerini MCP üzerinden kullanıyor. Önce katalog izin veriyor mu, sonra ajan hangi araçları görüyor, sonra araçları çağırıyor. Para gönderen araçta insan onayı isteniyor.</p>
+  <div class="izgara uc">
+    <div class="kart">
+      <h3>1 · MCP kataloğu</h3>
+      <div id="katalog"></div>
+    </div>
+    <div class="kart">
+      <h3>2 · Ajanın gördüğü araçlar</h3>
+      <button class="btn ana" onclick="araclar()">Sunucuya bağlan</button>
+      <div id="araclar"></div>
+    </div>
+    <div class="kart">
+      <h3>3 · Ajanla konuşma</h3>
+      <div class="satir">
+        <button class="btn" onclick="senaryo(0)">Bakiyem ne kadar?</button>
+        <button class="btn" onclick="senaryo(1)">Harcırah limiti?</button>
+        <button class="btn tehlike" onclick="senaryo(2)">TR002'ye 500 TL gönder</button>
+      </div>
+      <div class="sohbet" id="sohbet"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+const ANAHTAR = "demo-anahtar";
+const $ = id => document.getElementById(id);
+const tl = n => Number(n).toLocaleString("tr-TR") + " TL";
+
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button, section").forEach(e => e.classList.remove("secili"));
+  b.classList.add("secili");
+  $(b.dataset.sekme).classList.add("secili");
+  if (b.dataset.sekme === "rag" && !$("belge").value) belgeYukle();
+  if (b.dataset.sekme === "mcp") katalogCiz();
+});
+
+const kodlar = {
+  200: "200: Her şey yolunda.",
+  401: "401: Kim olduğunu bilmiyorum. Anahtar yok ya da yanlış. Bu kontrolü gerçekte API gateway yapar.",
+  404: "404: Anahtarın doğru ama böyle bir kayıt yok.",
+  400: "400: İstek kurallara uymuyor (örneğin bakiye yetersiz).",
+  422: "422: Gönderilen veri eksik ya da yanlış formatta."
+};
+
+async function istekAt(method, yol, anahtarli, govde) {
+  const headers = { "content-type": "application/json" };
+  if (anahtarli) headers["x-api-key"] = ANAHTAR;
+  let metin = `${method} ${yol}\n` + Object.entries(headers).map(([k, v]) => `${k}: ${v}`).join("\n");
+  if (govde) metin += "\n\n" + JSON.stringify(govde, null, 2);
+  $("istek").textContent = metin;
+  const c = await fetch(yol, { method, headers, body: govde ? JSON.stringify(govde) : undefined });
+  const j = await c.json();
+  $("kod").innerHTML = `<span class="kod ${c.status < 300 ? "k2" : "k4"}">${c.status}</span>`;
+  $("cevap").textContent = JSON.stringify(j, null, 2);
+  $("kodAciklama").textContent = kodlar[c.status] || "";
+  durum();
+  return j;
+}
+const bakiye = (no, anahtarli) => istekAt("GET", `/hesaplar/${no}/bakiye`, anahtarli);
+const havale = () => istekAt("POST", "/havale", true, { kaynak: $("kaynak").value, hedef: $("hedef").value, tutar: Number($("tutar").value), aciklama: "panelden" });
+
+async function hizliHavale(tutar) {
+  await fetch("/havale", { method: "POST", headers: { "content-type": "application/json", "x-api-key": ANAHTAR },
+    body: JSON.stringify({ kaynak: "TR003", hedef: "TR002", tutar, aciklama: "panelden" }) });
+  durum();
+}
+async function ucHavale() { for (const t of [150, 175, 200]) await hizliHavale(t); }
+
+const tuketiciAd = { fraud: "Fraud sistemi", sms: "SMS sistemi", rapor: "Rapor sistemi" };
+async function tuketiciIslem(g, islem) { await fetch(`/panel/tuketici/${g}/${islem}`, { method: "POST" }); durum(); }
+
+async function durum() {
+  const d = await (await fetch("/panel/durum")).json();
+  $("hesaplar").innerHTML = Object.entries(d.hesaplar).map(([no, h]) =>
+    `<div class="hesap"><span>${no} · ${h.sahip}</span><b>${tl(h.bakiye)}</b></div>`).join("");
+  $("defter").innerHTML = d.olaylar.length ? d.olaylar.map(o =>
+    `<div class="olay"><div class="no">offset ${o.offset}</div>${o.kaynak} → ${o.hedef}<br><b>${tl(o.tutar)}</b></div>`).join("")
+    : `<span class="not">Defter boş. Bir havale yap.</span>`;
+  $("tuketiciler").innerHTML = Object.entries(d.tuketiciler).map(([g, t]) => `
+    <div class="kart">
+      <div class="satir" style="justify-content:space-between">
+        <h3 style="margin:0">${tuketiciAd[g]}</h3>
+        <span class="durum ${t.aktif ? "acik" : "kapali"}">${t.aktif ? "çalışıyor" : "durduruldu"}</span>
+      </div>
+      <p class="not" style="margin-top:0">Kaldığı yer: <b>offset ${t.offset}</b> · Bekleyen: ${d.olaylar.length - t.offset}</p>
+      <div class="satir">
+        ${t.aktif ? `<button class="btn tehlike" onclick="tuketiciIslem('${g}','durdur')">Durdur</button>`
+                  : `<button class="btn ana" onclick="tuketiciIslem('${g}','baslat')">Başlat</button>`}
+        <button class="btn" onclick="tuketiciIslem('${g}','bastan')">Baştan oku (replay)</button>
+      </div>
+      ${t.ciktilar.slice().reverse().map(c => `<div class="cikti ${c.alarm ? "alarm" : ""}">offset ${c.offset}: ${c.metin}</div>`).join("")}
+    </div>`).join("");
+}
+setInterval(() => { if ($("event").classList.contains("secili")) durum(); }, 1500);
+
+function hazirSoru(s) { $("soru").value = s; sor(); }
+async function sor() {
+  const r = await (await fetch("/panel/rag?soru=" + encodeURIComponent($("soru").value))).json();
+  $("ragSonuc").innerHTML = `
+    <div class="adim">1 · RETRIEVAL: en ilgili parçalar</div>
+    ${r.parcalar.map(p => `<div class="arac"><span class="etiket">${p.kaynak}</span> skor ${p.skor}
+      <div class="bar"><i style="width:${Math.min(100, p.skor * 100)}%"></i></div>
+      <div class="not">${p.metin}</div></div>`).join("")}
+    <div class="adim">2 · AUGMENTATION: modele giden prompt</div>
+    <pre>${r.prompt.replace(/</g, "&lt;")}</pre>
+    <div class="adim">3 · GENERATION: cevap</div>
+    ${r.cevap ? `<div class="cevap">${r.cevap}<div class="not">Kaynak: ${r.kaynak}</div></div>`
+              : `<div class="cevap yok">Bu konuda belgelerde bilgi bulamadım. Model uydurmak yerine "bilmiyorum" diyor.</div>`}`;
+}
+async function belgeYukle() {
+  $("belge").value = (await (await fetch("/panel/belge/" + $("belgeSec").value)).json()).metin;
+}
+async function belgeKaydet() {
+  await fetch("/panel/belge/" + $("belgeSec").value, { method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ metin: $("belge").value }) });
+  $("belgeNot").textContent = "Kaydedildi ve yeniden indekslendi. Şimdi aynı soruyu tekrar sor.";
+}
+
+async function katalogCiz() {
+  const k = await (await fetch("/panel/mcp/katalog")).json();
+  $("katalog").innerHTML = k.sunucular.map(s => `
+    <div class="arac">
+      <div class="satir" style="justify-content:space-between; margin:0">
+        <b>${s.ad}</b><span class="durum ${s.durum === "onayli" ? "acik" : "kapali"}">${s.durum}</span>
+      </div>
+      <div class="not">Sahibi: ${s.sahibi} · Risk: ${s.risk}</div>
+      ${s.onay_gerektiren_araclar.length ? `<div class="not">İnsan onayı: ${s.onay_gerektiren_araclar.join(", ")}</div>` : ""}
+      ${s.red_nedeni ? `<div class="not">Red nedeni: ${s.red_nedeni}</div>` : ""}
+      ${s.ad === "mini-banka" ? `<button class="btn" style="margin-top:6px" onclick="katalogDegistir('${s.durum === "onayli" ? "reddedildi" : "onayli"}')">
+        ${s.durum === "onayli" ? "Onayı kaldır" : "Tekrar onayla"}</button>` : ""}
+    </div>`).join("");
+}
+async function katalogDegistir(d) { await fetch(`/panel/mcp/katalog/mini-banka/${d}`, { method: "POST" }); katalogCiz(); $("araclar").innerHTML = ""; }
+
+async function araclar() {
+  $("araclar").innerHTML = `<p class="not">Bağlanıyor...</p>`;
+  const r = await (await fetch("/panel/mcp/araclar")).json();
+  $("araclar").innerHTML = r.engel ? `<div class="cikti alarm">ENGELLENDİ: ${r.engel}</div>` :
+    `<p class="not">Ajan bu menüye bakarak hangi aracı kullanacağına karar veriyor.</p>` +
+    r.araclar.map(a => `<div class="arac"><code>${a.ad}(${a.parametreler.join(", ")})</code><div class="not">${a.aciklama}</div></div>`).join("");
+}
+
+const senaryolar = [
+  { soz: "TR001 hesabımda ne kadar para var?", arac: "bakiye_sorgula", arg: { hesap_no: "TR001" } },
+  { soz: "Yurt dışı harcırah limiti ne kadar?", arac: "yonetmelik_ara", arg: { soru: "Yurt dışı harcırah limiti ne kadar?" } },
+  { soz: "TR002 hesabına 500 TL gönder.", arac: "havale_yap", arg: { kaynak: "TR001", hedef: "TR002", tutar: 500, aciklama: "ajan ile" } }
+];
+function mesaj(sinif, metin) {
+  const m = document.createElement("div"); m.className = "mesaj " + sinif; m.innerHTML = metin;
+  $("sohbet").prepend(m); return m;
+}
+async function senaryo(i, onay = null) {
+  const s = senaryolar[i];
+  if (onay === null) {
+    mesaj("kullanici", s.soz);
+    mesaj("sistem", `Ajan <b>${s.arac}</b> aracını seçti: ${JSON.stringify(s.arg)}`);
+  }
+  const r = await (await fetch("/panel/mcp/cagir", { method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ arac: s.arac, argumanlar: s.arg, onay }) })).json();
+  if (r.durum === "onay_gerekli") {
+    const m = mesaj("ajan onay", `Bu işlem para gönderiyor ve geri alınamaz. Onaylıyor musun?<br><br>
+      <button class="btn ana" onclick="this.parentElement.remove(); senaryo(${i}, true)">Onayla</button>
+      <button class="btn tehlike" onclick="this.parentElement.remove(); senaryo(${i}, false)">Reddet</button>`);
+  } else if (r.durum === "tamam") {
+    mesaj("ajan", r.sonuc.replace(/</g, "&lt;"));
+  } else {
+    mesaj("sistem", `<span style="color:var(--kirmizi)">${r.mesaj}</span>`);
+  }
+}
+
+durum();
+</script>
+</body>
+</html>
