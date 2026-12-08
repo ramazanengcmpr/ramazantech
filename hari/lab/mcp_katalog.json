@@ -1,0 +1,30 @@
+{
+  "aciklama": "Şirketin onaylı MCP sunucuları kataloğu. Ajanlar sadece buradaki onaylı sunuculara bağlanabilir.",
+  "sunucular": [
+    {
+      "ad": "mini-banka",
+      "durum": "onayli",
+      "sahibi": "Dijital Bankacılık ekibi",
+      "risk": "yuksek",
+      "izin_verilen_ajanlar": ["musteri-asistani", "sube-asistani"],
+      "onay_gerektiren_araclar": ["havale_yap"]
+    },
+    {
+      "ad": "ik-portal",
+      "durum": "onayli",
+      "sahibi": "İnsan Kaynakları",
+      "risk": "orta",
+      "izin_verilen_ajanlar": ["calisan-asistani"],
+      "onay_gerektiren_araclar": []
+    },
+    {
+      "ad": "rastgele-github-sunucusu",
+      "durum": "reddedildi",
+      "sahibi": "bilinmiyor",
+      "risk": "kabul_edilemez",
+      "izin_verilen_ajanlar": [],
+      "onay_gerektiren_araclar": [],
+      "red_nedeni": "Güvenlik incelemesinden geçmedi, müşteri verisini dışarı gönderebilir."
+    }
+  ]
+}
