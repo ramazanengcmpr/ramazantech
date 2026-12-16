@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Standalone ve Distributed</title>
+<style>
+  body { margin: 0; background: #f4f6fb; color: #1c2333; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .sayfa { max-width: 1080px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1 { margin: 0 0 4px; font-size: 28px; }
+  .alt { color: #5d6782; margin: 0 0 28px; }
+  .kart { background: #fff; border: 1px solid #dfe4ef; border-radius: 16px; padding: 22px; margin-bottom: 26px; }
+  h2 { margin: 0 0 6px; font-size: 20px; }
+  .kart > p { margin: 0 0 14px; color: #4a5470; }
+  svg { width: 100%; height: auto; display: block; }
+  svg text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .aciklama { margin-top: 14px; padding: 12px 14px; background: #f4f6fb; border-radius: 10px; color: #3a4460; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e3e7f0; vertical-align: top; }
+  th { background: #f4f6fb; }
+  td:first-child { font-weight: 700; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <h1>Standalone ve distributed deployment</h1>
+  <p class="alt">Hari için görseller · @ramazantech</p>
+
+  <!-- 1 -->
+  <div class="kart">
+    <h2>1. Bakkal ve süpermarket</h2>
+    <p>Standalone: her şey tek makinede. Distributed: iş birden fazla makineye dağıtılmış.</p>
+    <svg viewBox="0 0 1000 400" role="img" aria-label="Standalone ve distributed karşılaştırması">
+      <defs>
+        <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5470"/></marker>
+      </defs>
+      <!-- sol -->
+      <text x="200" y="30" text-anchor="middle" font-size="18" font-weight="700">Standalone (bakkal)</text>
+      <text x="200" y="70" text-anchor="middle" font-size="14" fill="#5d6782">Kullanıcılar</text>
+      <line x1="200" y1="80" x2="200" y2="112" stroke="#4a5470" stroke-width="2" marker-end="url(#a1)"/>
+      <rect x="80" y="118" width="240" height="210" rx="14" fill="#fff6e5" stroke="#e08a00" stroke-width="2.5"/>
+      <text x="200" y="146" text-anchor="middle" font-size="15" font-weight="700">Tek sunucu</text>
+      <rect x="105" y="160" width="190" height="42" rx="8" fill="#fff" stroke="#e08a00"/>
+      <text x="200" y="186" text-anchor="middle" font-size="14">API</text>
+      <rect x="105" y="210" width="190" height="42" rx="8" fill="#fff" stroke="#e08a00"/>
+      <text x="200" y="236" text-anchor="middle" font-size="14">İş kuralları</text>
+      <rect x="105" y="260" width="190" height="42" rx="8" fill="#fff" stroke="#e08a00"/>
+      <text x="200" y="286" text-anchor="middle" font-size="14">Veritabanı</text>
+      <text x="200" y="358" text-anchor="middle" font-size="14" fill="#c0392b" font-weight="600">Sunucu çökerse her şey durur</text>
+      <text x="200" y="380" text-anchor="middle" font-size="13" fill="#5d6782">Basit · ucuz · test için ideal</text>
+
+      <line x1="420" y1="40" x2="420" y2="380" stroke="#dfe4ef" stroke-width="2"/>
+
+      <!-- sağ -->
+      <text x="710" y="30" text-anchor="middle" font-size="18" font-weight="700">Distributed (süpermarket)</text>
+      <text x="710" y="62" text-anchor="middle" font-size="14" fill="#5d6782">Kullanıcılar</text>
+      <line x1="710" y1="70" x2="710" y2="88" stroke="#4a5470" stroke-width="2" marker-end="url(#a1)"/>
+      <rect x="610" y="92" width="200" height="40" rx="10" fill="#eef4ff" stroke="#3d7bfd" stroke-width="2"/>
+      <text x="710" y="117" text-anchor="middle" font-size="14" font-weight="700">Load balancer</text>
+      <g stroke="#4a5470" stroke-width="2">
+        <line x1="660" y1="132" x2="550" y2="168" marker-end="url(#a1)"/>
+        <line x1="710" y1="132" x2="710" y2="168" marker-end="url(#a1)"/>
+        <line x1="760" y1="132" x2="870" y2="168" marker-end="url(#a1)"/>
+      </g>
+      <g font-size="13" text-anchor="middle">
+        <rect x="480" y="172" width="140" height="56" rx="10" fill="#eaf8f1" stroke="#20a46b" stroke-width="2"/>
+        <text x="550" y="196" font-weight="700">Uygulama 1</text><text x="550" y="214" fill="#5d6782">API + kurallar</text>
+        <rect x="640" y="172" width="140" height="56" rx="10" fill="#eaf8f1" stroke="#20a46b" stroke-width="2"/>
+        <text x="710" y="196" font-weight="700">Uygulama 2</text><text x="710" y="214" fill="#5d6782">API + kurallar</text>
+        <rect x="800" y="172" width="140" height="56" rx="10" fill="#fdecea" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="870" y="196" font-weight="700" fill="#c0392b">Uygulama 3</text><text x="870" y="214" fill="#c0392b">çöktü</text>
+      </g>
+      <g stroke="#4a5470" stroke-width="2">
+        <line x1="550" y1="228" x2="650" y2="268" marker-end="url(#a1)"/>
+        <line x1="710" y1="228" x2="710" y2="268" marker-end="url(#a1)"/>
+      </g>
+      <rect x="600" y="272" width="220" height="50" rx="10" fill="#f3eeff" stroke="#7c4dff" stroke-width="2"/>
+      <text x="710" y="294" text-anchor="middle" font-size="14" font-weight="700">Veritabanı (ana)</text>
+      <text x="710" y="312" text-anchor="middle" font-size="12" fill="#5d6782">kopyası sürekli alınıyor</text>
+      <line x1="820" y1="297" x2="858" y2="297" stroke="#7c4dff" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a1)"/>
+      <rect x="862" y="272" width="110" height="50" rx="10" fill="#f3eeff" stroke="#7c4dff" stroke-width="1.5"/>
+      <text x="917" y="302" text-anchor="middle" font-size="13" font-weight="700">Kopya</text>
+      <text x="710" y="358" text-anchor="middle" font-size="14" fill="#167a50" font-weight="600">Bir parça çökse de sistem çalışır</text>
+      <text x="710" y="380" text-anchor="middle" font-size="13" fill="#5d6782">Dayanıklı · büyüyebilir · daha karmaşık ve pahalı</text>
+    </svg>
+    <div class="aciklama">Lab'daki banka soldaki gibiydi. Codespace kapanınca bakiyeler sıfırlandı, çünkü her şey tek makinedeydi ve veri bellekte duruyordu. Gerçek bankalar sağdaki gibi çalışır.</div>
+  </div>
+
+  <!-- 2 -->
+  <div class="kart">
+    <h2>2. Büyümenin iki yolu: scale up ve scale out</h2>
+    <p>Müşteri sayısı arttığında makineyi büyütürsün ya da makine eklersin.</p>
+    <svg viewBox="0 0 1000 330" role="img" aria-label="Scale up ve scale out">
+      <defs>
+        <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5470"/></marker>
+      </defs>
+      <text x="230" y="30" text-anchor="middle" font-size="18" font-weight="700">Scale up (dikey)</text>
+      <rect x="70" y="190" width="80" height="80" rx="10" fill="#fff6e5" stroke="#e08a00" stroke-width="2"/>
+      <text x="110" y="235" text-anchor="middle" font-size="13" font-weight="700">4 CPU</text>
+      <line x1="165" y1="230" x2="225" y2="230" stroke="#4a5470" stroke-width="2.5" marker-end="url(#a2)"/>
+      <rect x="240" y="80" width="170" height="190" rx="12" fill="#fff6e5" stroke="#e08a00" stroke-width="2.5"/>
+      <text x="325" y="170" text-anchor="middle" font-size="15" font-weight="700">64 CPU</text>
+      <text x="325" y="192" text-anchor="middle" font-size="13">1 TB RAM</text>
+      <text x="230" y="305" text-anchor="middle" font-size="13" fill="#c0392b">Bir sınırı var · hâlâ tek makine · büyütürken kapanır</text>
+
+      <line x1="500" y1="40" x2="500" y2="310" stroke="#dfe4ef" stroke-width="2"/>
+
+      <text x="760" y="30" text-anchor="middle" font-size="18" font-weight="700">Scale out (yatay)</text>
+      <g font-size="13" font-weight="700" text-anchor="middle">
+        <rect x="560" y="190" width="80" height="80" rx="10" fill="#eaf8f1" stroke="#20a46b" stroke-width="2"/><text x="600" y="235">4 CPU</text>
+        <rect x="660" y="190" width="80" height="80" rx="10" fill="#eaf8f1" stroke="#20a46b" stroke-width="2"/><text x="700" y="235">4 CPU</text>
+        <rect x="760" y="190" width="80" height="80" rx="10" fill="#eaf8f1" stroke="#20a46b" stroke-width="2" stroke-dasharray="6 4"/><text x="800" y="235">+ yeni</text>
+        <rect x="860" y="190" width="80" height="80" rx="10" fill="#eaf8f1" stroke="#20a46b" stroke-width="2" stroke-dasharray="6 4"/><text x="900" y="235">+ yeni</text>
+      </g>
+      <text x="850" y="170" text-anchor="middle" font-size="13" fill="#167a50">Kampanya günü eklenir, sonra kaldırılır</text>
+      <text x="760" y="305" text-anchor="middle" font-size="13" fill="#167a50">Sınırı yok denecek kadar uzak · OpenShift'te "pod sayısını artır"</text>
+    </svg>
+    <div class="aciklama">Black Friday'de 10 kasa yetmiyorsa daha büyük bir kasa almazsın, 10 kasa daha açarsın. Kampanya bitince fazla kasaları kapatır, onlara para ödemeyi bırakırsın.</div>
+  </div>
+
+  <!-- 3 -->
+  <div class="kart">
+    <h2>3. Active-passive ve active-active</h2>
+    <p>Yüksek erişilebilirlik (HA) için iki yaygın yol.</p>
+    <svg viewBox="0 0 1000 330" role="img" aria-label="Active-passive ve active-active">
+      <defs>
+        <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5470"/></marker>
+      </defs>
+      <text x="245" y="30" text-anchor="middle" font-size="18" font-weight="700">Active-passive</text>
+      <text x="245" y="62" text-anchor="middle" font-size="14" fill="#5d6782">Bütün trafik</text>
+      <line x1="245" y1="72" x2="160" y2="120" stroke="#4a5470" stroke-width="2.5" marker-end="url(#a3)"/>
+      <rect x="70" y="125" width="170" height="90" rx="12" fill="#eaf8f1" stroke="#20a46b" stroke-width="2.5"/>
+      <text x="155" y="162" text-anchor="middle" font-size="15" font-weight="700">Sunucu A</text>
+      <text x="155" y="184" text-anchor="middle" font-size="13" fill="#167a50">çalışıyor</text>
+      <rect x="260" y="125" width="170" height="90" rx="12" fill="#f0f2f7" stroke="#9aa3b8" stroke-width="2" stroke-dasharray="6 4"/>
+      <text x="345" y="162" text-anchor="middle" font-size="15" font-weight="700" fill="#5d6782">Sunucu B</text>
+      <text x="345" y="184" text-anchor="middle" font-size="13" fill="#5d6782">yedekte bekliyor</text>
+      <line x1="240" y1="200" x2="258" y2="200" stroke="#7c4dff" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#a3)"/>
+      <text x="249" y="240" text-anchor="middle" font-size="12" fill="#7c4dff">veri kopyalanır</text>
+      <text x="245" y="280" text-anchor="middle" font-size="13">A çökerse B devreye girer (failover)</text>
+      <text x="245" y="302" text-anchor="middle" font-size="13" fill="#5d6782">Kaleci ve yedek kaleci · Db2 HADR</text>
+
+      <line x1="500" y1="40" x2="500" y2="310" stroke="#dfe4ef" stroke-width="2"/>
+
+      <text x="755" y="30" text-anchor="middle" font-size="18" font-weight="700">Active-active</text>
+      <text x="755" y="62" text-anchor="middle" font-size="14" fill="#5d6782">Trafik paylaşılır</text>
+      <line x1="740" y1="72" x2="660" y2="120" stroke="#4a5470" stroke-width="2.5" marker-end="url(#a3)"/>
+      <line x1="770" y1="72" x2="850" y2="120" stroke="#4a5470" stroke-width="2.5" marker-end="url(#a3)"/>
+      <rect x="570" y="125" width="170" height="90" rx="12" fill="#eaf8f1" stroke="#20a46b" stroke-width="2.5"/>
+      <text x="655" y="162" text-anchor="middle" font-size="15" font-weight="700">Sunucu A</text>
+      <text x="655" y="184" text-anchor="middle" font-size="13" fill="#167a50">çalışıyor</text>
+      <rect x="770" y="125" width="170" height="90" rx="12" fill="#eaf8f1" stroke="#20a46b" stroke-width="2.5"/>
+      <text x="855" y="162" text-anchor="middle" font-size="15" font-weight="700">Sunucu B</text>
+      <text x="855" y="184" text-anchor="middle" font-size="13" fill="#167a50">çalışıyor</text>
+      <line x1="742" y1="190" x2="768" y2="190" stroke="#7c4dff" stroke-width="2" marker-start="url(#a3)" marker-end="url(#a3)"/>
+      <text x="755" y="240" text-anchor="middle" font-size="12" fill="#7c4dff">sürekli senkronize</text>
+      <text x="755" y="280" text-anchor="middle" font-size="13">Biri çökerse diğeri zaten çalışıyor</text>
+      <text x="755" y="302" text-anchor="middle" font-size="13" fill="#5d6782">Açık kasalar · Db2 pureScale · daha zor ve pahalı</text>
+    </svg>
+    <div class="aciklama">Active-passive daha basit ama yedek boşta bekliyor ve geçiş sırasında kısa bir kesinti olabilir. Active-active'de kesinti neredeyse yok, ama iki sunucu aynı anda yazdığı için veriyi tutarlı tutmak zorlaşıyor.</div>
+  </div>
+
+  <!-- 4 -->
+  <div class="kart">
+    <h2>4. Neden hep 3 sunucu? Split brain ve quorum</h2>
+    <p>Sunucular arasındaki bağlantı koparsa ne olur?</p>
+    <svg viewBox="0 0 1000 360" role="img" aria-label="Split brain ve quorum">
+      <text x="245" y="30" text-anchor="middle" font-size="18" font-weight="700">2 sunucu: split brain</text>
+      <circle cx="140" cy="140" r="58" fill="#fdecea" stroke="#c0392b" stroke-width="2.5"/>
+      <text x="140" y="136" text-anchor="middle" font-size="15" font-weight="700">A</text>
+      <text x="140" y="156" text-anchor="middle" font-size="12">"Patron benim"</text>
+      <circle cx="350" cy="140" r="58" fill="#fdecea" stroke="#c0392b" stroke-width="2.5"/>
+      <text x="350" y="136" text-anchor="middle" font-size="15" font-weight="700">B</text>
+      <text x="350" y="156" text-anchor="middle" font-size="12">"Hayır, benim"</text>
+      <line x1="198" y1="140" x2="235" y2="140" stroke="#c0392b" stroke-width="3"/>
+      <line x1="255" y1="140" x2="292" y2="140" stroke="#c0392b" stroke-width="3"/>
+      <text x="245" y="148" text-anchor="middle" font-size="26" font-weight="700" fill="#c0392b">✕</text>
+      <text x="245" y="235" text-anchor="middle" font-size="14">İkisi de yazmaya devam eder</text>
+      <text x="245" y="258" text-anchor="middle" font-size="14" fill="#c0392b" font-weight="600">İki farklı gerçek oluşur</text>
+      <text x="245" y="281" text-anchor="middle" font-size="13" fill="#5d6782">Bankada: aynı para iki kez harcanır</text>
+
+      <line x1="500" y1="40" x2="500" y2="340" stroke="#dfe4ef" stroke-width="2"/>
+
+      <text x="755" y="30" text-anchor="middle" font-size="18" font-weight="700">3 sunucu: quorum (oylama)</text>
+      <circle cx="640" cy="115" r="48" fill="#eaf8f1" stroke="#20a46b" stroke-width="2.5"/>
+      <text x="640" y="120" text-anchor="middle" font-size="15" font-weight="700">A</text>
+      <circle cx="640" cy="235" r="48" fill="#eaf8f1" stroke="#20a46b" stroke-width="2.5"/>
+      <text x="640" y="240" text-anchor="middle" font-size="15" font-weight="700">B</text>
+      <line x1="640" y1="163" x2="640" y2="187" stroke="#20a46b" stroke-width="3"/>
+      <rect x="575" y="50" width="130" height="250" rx="16" fill="none" stroke="#20a46b" stroke-width="2" stroke-dasharray="7 5"/>
+      <text x="640" y="322" text-anchor="middle" font-size="13" fill="#167a50" font-weight="600">Çoğunluk (2/3): devam</text>
+      <circle cx="880" cy="175" r="48" fill="#f0f2f7" stroke="#9aa3b8" stroke-width="2.5"/>
+      <text x="880" y="181" text-anchor="middle" font-size="15" font-weight="700" fill="#5d6782">C</text>
+      <text x="880" y="250" text-anchor="middle" font-size="13" fill="#5d6782">kendini durdurur</text>
+      <text x="880" y="272" text-anchor="middle" font-size="13" fill="#5d6782">Azınlık (1/3)</text>
+      <line x1="720" y1="175" x2="760" y2="175" stroke="#c0392b" stroke-width="3"/>
+      <line x1="785" y1="175" x2="828" y2="175" stroke="#c0392b" stroke-width="3"/>
+      <text x="772" y="183" text-anchor="middle" font-size="26" font-weight="700" fill="#c0392b">✕</text>
+    </svg>
+    <div class="aciklama">Cluster'lar bu yüzden 3, 5, 7 gibi tek sayıda sunucuyla kurulur. Çoğunluğu oluşturan taraf devam eder, azınlıkta kalan taraf kendini durdurur. OpenShift'te 3 control plane node, Kafka'da replication factor 3 ve IBM MQ Native HA'da 3 node olmasının sebebi bu.</div>
+  </div>
+
+  <!-- 5 -->
+  <div class="kart">
+    <h2>5. Felaket senaryosu: zone, region ve DR</h2>
+    <p>Üç sunucu da aynı binadaysa ve bina yanarsa ne olur?</p>
+    <svg viewBox="0 0 1000 400" role="img" aria-label="Multi-zone, multi-region ve RPO RTO">
+      <defs>
+        <marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5470"/></marker>
+      </defs>
+      <rect x="20" y="20" width="600" height="200" rx="16" fill="#eef4ff" stroke="#3d7bfd" stroke-width="2"/>
+      <text x="40" y="48" font-size="16" font-weight="700" fill="#1f4fc4">Region: İstanbul</text>
+      <g font-size="13" text-anchor="middle">
+        <rect x="45" y="70" width="170" height="120" rx="12" fill="#fff" stroke="#3d7bfd"/>
+        <text x="130" y="95" font-weight="700">Zone 1 (bina A)</text>
+        <rect x="75" y="110" width="110" height="30" rx="6" fill="#eaf8f1" stroke="#20a46b"/><text x="130" y="130">sunucu</text>
+        <rect x="75" y="148" width="110" height="30" rx="6" fill="#eaf8f1" stroke="#20a46b"/><text x="130" y="168">sunucu</text>
+        <rect x="235" y="70" width="170" height="120" rx="12" fill="#fff" stroke="#3d7bfd"/>
+        <text x="320" y="95" font-weight="700">Zone 2 (bina B)</text>
+        <rect x="265" y="110" width="110" height="30" rx="6" fill="#eaf8f1" stroke="#20a46b"/><text x="320" y="130">sunucu</text>
+        <rect x="265" y="148" width="110" height="30" rx="6" fill="#eaf8f1" stroke="#20a46b"/><text x="320" y="168">sunucu</text>
+        <rect x="425" y="70" width="170" height="120" rx="12" fill="#fdecea" stroke="#c0392b" stroke-dasharray="6 4"/>
+        <text x="510" y="95" font-weight="700" fill="#c0392b">Zone 3 (bina C)</text>
+        <text x="510" y="135" fill="#c0392b">su bastı</text>
+        <text x="510" y="157" fill="#5d6782">diğer binalar</text>
+        <text x="510" y="175" fill="#5d6782">devam ediyor</text>
+      </g>
+      <line x1="620" y1="120" x2="700" y2="120" stroke="#7c4dff" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#a5)"/>
+      <text x="660" y="108" text-anchor="middle" font-size="12" fill="#7c4dff">kopya</text>
+      <rect x="705" y="20" width="275" height="200" rx="16" fill="#f3eeff" stroke="#7c4dff" stroke-width="2"/>
+      <text x="725" y="48" font-size="16" font-weight="700" fill="#5a2fd1">Region: Ankara (DR)</text>
+      <rect x="745" y="80" width="195" height="100" rx="12" fill="#fff" stroke="#7c4dff"/>
+      <text x="842" y="115" text-anchor="middle" font-size="14" font-weight="700">Felaket merkezi</text>
+      <text x="842" y="137" text-anchor="middle" font-size="12" fill="#5d6782">İstanbul tamamen giderse</text>
+      <text x="842" y="155" text-anchor="middle" font-size="12" fill="#5d6782">burası devreye girer</text>
+
+      <!-- RPO RTO zaman çizelgesi -->
+      <text x="500" y="262" text-anchor="middle" font-size="16" font-weight="700">Müşterinin soracağı iki rakam</text>
+      <line x1="80" y1="330" x2="920" y2="330" stroke="#4a5470" stroke-width="2.5" marker-end="url(#a5)"/>
+      <circle cx="300" cy="330" r="7" fill="#7c4dff"/>
+      <text x="300" y="360" text-anchor="middle" font-size="12">son yedek/kopya</text>
+      <circle cx="500" cy="330" r="10" fill="#c0392b"/>
+      <text x="500" y="360" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">FELAKET</text>
+      <circle cx="740" cy="330" r="7" fill="#20a46b"/>
+      <text x="740" y="360" text-anchor="middle" font-size="12">sistem geri geldi</text>
+      <rect x="300" y="286" width="200" height="26" rx="6" fill="#f3eeff"/>
+      <text x="400" y="304" text-anchor="middle" font-size="13" font-weight="700" fill="#5a2fd1">RPO: ne kadar veri kaybı?</text>
+      <rect x="500" y="286" width="240" height="26" rx="6" fill="#eaf8f1"/>
+      <text x="620" y="304" text-anchor="middle" font-size="13" font-weight="700" fill="#167a50">RTO: ne kadar kesinti?</text>
+      <text x="500" y="390" text-anchor="middle" font-size="13" fill="#5d6782">Bankada RPO sıfıra yakın olmalı: hiçbir havale kaybolmamalı</text>
+    </svg>
+    <div class="aciklama">Multi-zone: aynı şehirde farklı binalar. Bir bina giderse sistem çalışmaya devam eder. Multi-region: farklı şehirler. Deprem gibi büyük felaketlere karşı. RPO "en fazla ne kadar veri kaybedebiliriz?", RTO "sistem en geç ne zaman geri gelmeli?" sorusunun cevabı.</div>
+  </div>
+
+  <!-- 6 -->
+  <div class="kart">
+    <h2>6. Müşteride duyacağın isimler</h2>
+    <p>Aynı ürünün standalone ve distributed halleri.</p>
+    <table>
+      <tr><th>Ürün</th><th>Standalone</th><th>Distributed</th></tr>
+      <tr><td>Db2</td><td>Tek sunucuda tek veritabanı</td><td>HADR (active-passive) · pureScale (active-active)</td></tr>
+      <tr><td>Kafka / Confluent</td><td>Tek broker, sadece test için</td><td>Birden fazla broker · replication factor 3 · partition'lar</td></tr>
+      <tr><td>OpenShift</td><td>Single Node OpenShift (şube, uç nokta)</td><td>3 control plane node ve çok sayıda worker node</td></tr>
+      <tr><td>IBM MQ</td><td>Tek queue manager</td><td>Native HA (3 node) · uniform cluster</td></tr>
+      <tr><td>watsonx</td><td>Laptopta deneme</td><td>OpenShift üzerinde birden fazla node</td></tr>
+    </table>
+    <div class="aciklama">Müşteriye sorulacak doğru soru "hangisi daha iyi?" değil. Doğru soru şu: "Bu sistem bir saat kapalı kalırsa ne kaybedersiniz?"</div>
+  </div>
+</div>
+</body>
+</html>
