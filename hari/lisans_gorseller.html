@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lisans Modelleri</title>
+<style>
+  body { margin: 0; background: #f4f6fb; color: #1c2333; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .sayfa { max-width: 1080px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1 { margin: 0 0 4px; font-size: 28px; }
+  .alt { color: #5d6782; margin: 0 0 28px; }
+  .kart { background: #fff; border: 1px solid #dfe4ef; border-radius: 16px; padding: 22px; margin-bottom: 26px; }
+  h2 { margin: 0 0 6px; font-size: 20px; }
+  .kart > p { margin: 0 0 14px; color: #4a5470; }
+  svg { width: 100%; height: auto; display: block; }
+  svg text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .aciklama { margin-top: 14px; padding: 12px 14px; background: #f4f6fb; border-radius: 10px; color: #3a4460; }
+  .iki { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .uc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .dort { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  @media (max-width: 760px) { .iki, .uc, .dort { grid-template-columns: 1fr; } }
+  .kutu { border-radius: 14px; padding: 16px 18px; border: 2px solid; }
+  .kutu h3 { margin: 0 0 4px; font-size: 18px; }
+  .kutu .etiket { font-size: 13px; font-weight: 700; letter-spacing: .02em; opacity: .75; }
+  .kutu ul { margin: 10px 0 0; padding-left: 20px; }
+  .kutu li { margin: 3px 0; }
+  .yesil { background: #eaf8f1; border-color: #20a46b; }
+  .mor { background: #f3eeff; border-color: #7c4dff; }
+  .mavi { background: #eef4ff; border-color: #3d7bfd; }
+  .turuncu { background: #fff6e5; border-color: #e08a00; }
+  .kirmizi { background: #fdecea; border-color: #c0392b; }
+  .gri { background: #f4f6fb; border-color: #c9d0e0; }
+  .benzetme { margin-top: 10px; font-size: 14px; color: #4a5470; font-style: italic; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e3e7f0; vertical-align: top; }
+  th { font-size: 15px; }
+  td:first-child { font-weight: 700; color: #4a5470; width: 22%; }
+  th.p { background: #eaf8f1; color: #167a50; }
+  th.s { background: #eef4ff; color: #1f4fc4; }
+  th.a { background: #f3eeff; color: #5a2fd1; }
+  .soz { background: #1e2433; color: #fff; border-radius: 14px; padding: 18px 22px; font-size: 18px; line-height: 1.5; }
+  .soz small { display: block; margin-top: 8px; color: #aab4cc; font-size: 14px; }
+  .sorular { margin: 16px 0; padding: 14px 18px; background: #fffbea; border: 1px solid #e0b000; border-radius: 12px; }
+  .sorular b { display: block; margin-bottom: 6px; }
+  .sorular ol { margin: 0; padding-left: 22px; }
+  .bos { margin-top: 10px; font-size: 14px; color: #5d6782; border-top: 1px dashed #c9d0e0; padding-top: 8px; }
+  .formul { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 20px; font-weight: 700; margin: 6px 0; }
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <h1>Yazılım lisans modelleri</h1>
+  <p class="alt">Hari için görseller · Modül 2, 4. hafta · @ramazantech</p>
+
+  <!-- 1 -->
+  <div class="kart">
+    <h2>1. Müşteri aslında iki şey satın alıyor</h2>
+    <p>Lisans ve S&amp;S ayrı şeyler. En çok karışan konu bu.</p>
+    <div class="iki">
+      <div class="kutu yesil">
+        <div class="etiket">Lisans (license)</div>
+        <h3>Kullanım hakkı</h3>
+        <ul>
+          <li>Yazılımı kurup kullanma hakkı</li>
+          <li>Perpetual lisansta süresiz</li>
+          <li>Bir kez ödenir</li>
+        </ul>
+        <div class="benzetme">Benzetme: Arabayı satın almak. Araba senin.</div>
+      </div>
+      <div class="kutu mor">
+        <div class="etiket">S&amp;S (Subscription and Support)</div>
+        <h3>Destek ve yenilik hakkı</h3>
+        <ul>
+          <li>Sorun olunca IBM desteğini arayabilmek</li>
+          <li>Güvenlik yamaları ve düzeltmeler</li>
+          <li>Yeni versiyona ücretsiz geçiş</li>
+          <li>Her yıl yenilenir</li>
+        </ul>
+        <div class="benzetme">Benzetme: Arabanın yıllık bakım paketi.</div>
+      </div>
+    </div>
+    <div class="aciklama">S&amp;S yenilenmezse perpetual yazılım kapanmaz, çalışmaya devam eder. Ama destek, güvenlik yaması ve yeni versiyon hakkı gider. Bakım paketini yenilemezsen araba elinden alınmaz, ama bozulduğunda kimse gelmez.</div>
+  </div>
+
+  <!-- 2 -->
+  <div class="kart">
+    <h2>2. Üç ödeme modeli</h2>
+    <p>Ulaşım için üç seçenek: arabayı satın almak, uzun dönem kiralamak ya da taksiye binmek.</p>
+    <table>
+      <tr><th></th><th class="p">Perpetual + S&amp;S</th><th class="s">Subscription (term)</th><th class="a">SaaS</th></tr>
+      <tr><td>Benzetme</td><td>Araba satın almak + yıllık bakım paketi</td><td>Uzun dönem araç kiralama, bakım dahil</td><td>Taksi: sadece yolculuğa ödersin</td></tr>
+      <tr><td>Kullanım hakkı</td><td>Süresiz</td><td>Sadece süre boyunca (1 yıl, 3 yıl)</td><td>Abonelik sürdükçe</td></tr>
+      <tr><td>S&amp;S</td><td>Her yıl ayrıca ödenir</td><td>Fiyatın içinde</td><td>Fiyatın içinde</td></tr>
+      <tr><td>Süre bitince</td><td>Yazılım senin, kullanmaya devam</td><td>Kullanım hakkı biter</td><td>Erişim kapanır</td></tr>
+      <tr><td>Nerede çalışır?</td><td>Müşterinin sunucusunda</td><td>Müşterinin sunucusunda</td><td>Satıcının sunucusunda</td></tr>
+      <tr><td>Ödeme şekli</td><td>Başta büyük, sonra küçük yıllık ödemeler</td><td>Her yıl eşit ödeme</td><td>Aylık ya da yıllık eşit ödeme</td></tr>
+      <tr><td>Günlük hayattan</td><td>Eski kutulu Microsoft Office</td><td>Adobe Photoshop aboneliği</td><td>Netflix, Gmail</td></tr>
+    </table>
+
+    <svg viewBox="0 0 1000 300" role="img" aria-label="Kim neyi yönetiyor" style="margin-top:22px">
+      <text x="500" y="24" text-anchor="middle" font-size="16" font-weight="700">Kim neyi yönetiyor?</text>
+      <g font-size="14" text-anchor="middle">
+        <!-- perpetual -->
+        <text x="190" y="58" font-weight="700" fill="#167a50">Perpetual</text>
+        <rect x="90" y="70" width="200" height="44" rx="8" fill="#eef4ff" stroke="#3d7bfd"/><text x="190" y="97">Uygulama</text>
+        <rect x="90" y="120" width="200" height="44" rx="8" fill="#eef4ff" stroke="#3d7bfd"/><text x="190" y="147">Runtime, veritabanı</text>
+        <rect x="90" y="170" width="200" height="44" rx="8" fill="#eef4ff" stroke="#3d7bfd"/><text x="190" y="197">Sunucu, VM, işletim sistemi</text>
+        <!-- subscription -->
+        <text x="500" y="58" font-weight="700" fill="#1f4fc4">Subscription</text>
+        <rect x="400" y="70" width="200" height="44" rx="8" fill="#eef4ff" stroke="#3d7bfd"/><text x="500" y="97">Uygulama</text>
+        <rect x="400" y="120" width="200" height="44" rx="8" fill="#eef4ff" stroke="#3d7bfd"/><text x="500" y="147">Runtime, veritabanı</text>
+        <rect x="400" y="170" width="200" height="44" rx="8" fill="#eef4ff" stroke="#3d7bfd"/><text x="500" y="197">Sunucu, VM, işletim sistemi</text>
+        <!-- saas -->
+        <text x="810" y="58" font-weight="700" fill="#5a2fd1">SaaS</text>
+        <rect x="710" y="70" width="200" height="44" rx="8" fill="#f3eeff" stroke="#7c4dff"/><text x="810" y="97">Uygulama</text>
+        <rect x="710" y="120" width="200" height="44" rx="8" fill="#f3eeff" stroke="#7c4dff"/><text x="810" y="147">Runtime, veritabanı</text>
+        <rect x="710" y="170" width="200" height="44" rx="8" fill="#f3eeff" stroke="#7c4dff"/><text x="810" y="197">Sunucu, VM, işletim sistemi</text>
+      </g>
+      <rect x="300" y="250" width="22" height="22" rx="5" fill="#eef4ff" stroke="#3d7bfd"/>
+      <text x="332" y="267" font-size="14">Müşteri yönetir</text>
+      <rect x="560" y="250" width="22" height="22" rx="5" fill="#f3eeff" stroke="#7c4dff"/>
+      <text x="592" y="267" font-size="14">Satıcı yönetir</text>
+    </svg>
+    <div class="aciklama">Perpetual ile subscription arasındaki fark ödeme şeklinde ve sürede. İkisinde de yazılımı müşteri kendi sunucusunda çalıştırır. SaaS'ta ise müşteri hiçbir şey kurmaz, her şeyi satıcı işletir.</div>
+  </div>
+
+  <!-- 3 -->
+  <div class="kart">
+    <h2>3. Renewal ve reinstatement</h2>
+    <p>Perpetual lisansta S&amp;S her yıl yenilenir. Yenilenmezse ne olur?</p>
+    <svg viewBox="0 0 1000 330" role="img" aria-label="S&amp;S zaman çizelgesi">
+      <defs>
+        <marker id="z1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5470"/></marker>
+      </defs>
+      <line x1="40" y1="170" x2="965" y2="170" stroke="#4a5470" stroke-width="2.5" marker-end="url(#z1)"/>
+      <g font-size="14" font-weight="700" text-anchor="middle">
+        <text x="110" y="205">Yıl 0</text><text x="270" y="205">Yıl 1</text><text x="430" y="205">Yıl 2</text>
+        <text x="590" y="205">Yıl 3</text><text x="750" y="205">Yıl 4</text>
+      </g>
+      <g>
+        <rect x="40" y="60" width="140" height="95" rx="12" fill="#eaf8f1" stroke="#20a46b" stroke-width="2"/>
+        <text x="110" y="88" text-anchor="middle" font-size="14" font-weight="700">Satın alma</text>
+        <text x="110" y="110" text-anchor="middle" font-size="13">Lisans</text>
+        <text x="110" y="128" text-anchor="middle" font-size="13">+ ilk 12 ay S&amp;S</text>
+        <text x="110" y="146" text-anchor="middle" font-size="18" fill="#167a50">✓</text>
+
+        <rect x="200" y="60" width="140" height="95" rx="12" fill="#eaf8f1" stroke="#20a46b" stroke-width="2"/>
+        <text x="270" y="88" text-anchor="middle" font-size="14" font-weight="700">Renewal</text>
+        <text x="270" y="110" text-anchor="middle" font-size="13">S&amp;S yenilendi</text>
+        <text x="270" y="146" text-anchor="middle" font-size="18" fill="#167a50">✓</text>
+
+        <rect x="360" y="60" width="300" height="95" rx="12" fill="#fdecea" stroke="#c0392b" stroke-width="2" stroke-dasharray="7 5"/>
+        <text x="510" y="88" text-anchor="middle" font-size="14" font-weight="700" fill="#c0392b">S&amp;S ödenmedi</text>
+        <text x="510" y="110" text-anchor="middle" font-size="13">Yazılım çalışıyor ama</text>
+        <text x="510" y="128" text-anchor="middle" font-size="13">destek, yama ve yeni versiyon yok</text>
+        <text x="510" y="146" text-anchor="middle" font-size="18" fill="#c0392b">✗   ✗</text>
+
+        <rect x="680" y="60" width="160" height="95" rx="12" fill="#fff6e5" stroke="#e08a00" stroke-width="2.5"/>
+        <text x="760" y="88" text-anchor="middle" font-size="14" font-weight="700" fill="#b06a00">Reinstatement</text>
+        <text x="760" y="110" text-anchor="middle" font-size="13">"Geri dönmek</text>
+        <text x="760" y="128" text-anchor="middle" font-size="13">istiyoruz"</text>
+      </g>
+      <rect x="590" y="235" width="380" height="80" rx="12" fill="#fff6e5" stroke="#e08a00"/>
+      <text x="780" y="262" text-anchor="middle" font-size="14" font-weight="700">Geri dönüşte genelde istenen:</text>
+      <text x="780" y="284" text-anchor="middle" font-size="13">ödenmeyen dönemin karşılığı</text>
+      <text x="780" y="303" text-anchor="middle" font-size="13">+ normal yenilemeden pahalı bir reinstatement bedeli</text>
+      <line x1="760" y1="157" x2="760" y2="233" stroke="#e08a00" stroke-width="2" stroke-dasharray="5 4"/>
+      <text x="40" y="262" font-size="14" font-weight="700">Spor salonu benzetmesi:</text>
+      <text x="40" y="284" font-size="13" fill="#4a5470">Üyeliği bırakıp 2 yıl sonra dönersen salon</text>
+      <text x="40" y="303" font-size="13" fill="#4a5470">"geçmişi de öde, kayıt ücreti de var" der.</text>
+    </svg>
+    <div class="aciklama">S&amp;S'i bırakmak ilk anda tasarruf gibi görünür ama geri dönmek pahalıya gelir. Kesin hesabı ürüne ve sözleşmeye göre lisans ya da deal ekibi yapar.</div>
+  </div>
+
+  <!-- 4 -->
+  <div class="kart">
+    <h2>4. Aynı ürün, ayrı part number'lar</h2>
+    <p>Marketteki barkodlar gibi: aynı ürünün her farklı satın alma işlemi için ayrı bir part number var.</p>
+    <div class="uc">
+      <div class="kutu yesil"><div class="etiket">İlk lisans</div><h3>Yeni alım</h3>Müşteri ürünü ilk kez alıyor. Genelde ilk 12 ay S&amp;S dahil.</div>
+      <div class="kutu mavi"><div class="etiket">S&amp;S yenileme</div><h3>Renewal</h3>Her yıl aynı ayda tekrar eden yenileme.</div>
+      <div class="kutu turuncu"><div class="etiket">Reinstatement</div><h3>Geri dönüş</h3>S&amp;S düşmüş, müşteri tekrar desteğe dönüyor.</div>
+      <div class="kutu mor"><div class="etiket">Trade-up</div><h3>Üst sürüme geçiş</h3>Daha üst bir sürüme geçip sadece farkı ödemek.</div>
+      <div class="kutu gri"><div class="etiket">Subscription</div><h3>Süreli lisans</h3>Belirli bir süre için kullanım hakkı, S&amp;S içinde.</div>
+      <div class="kutu gri" style="border-style:dashed"><div class="etiket">Senin işin</div><h3>Satırları açıklamak</h3>Part number'ı deal ekibi seçer. Sen müşteriye "teklifte neden üç satır var?" sorusunu cevaplarsın.</div>
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="kart">
+    <h2>5. Ortamlar: Dev, Test, UAT, Prod, DR</h2>
+    <p>Yeni bir özellik doğrudan müşterinin kullandığı sisteme konmaz. Önce sırayla bu ortamlardan geçer.</p>
+    <svg viewBox="0 0 1000 340" role="img" aria-label="Ortamlar">
+      <defs>
+        <marker id="o5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5470"/></marker>
+      </defs>
+      <path d="M30,48 L30,36 L650,36 L650,48" fill="none" stroke="#9aa3b8" stroke-width="2"/>
+      <text x="340" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#5d6782">NON-PROD</text>
+      <path d="M730,48 L730,36 L960,36 L960,48" fill="none" stroke="#20a46b" stroke-width="2"/>
+      <text x="845" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#167a50">PROD</text>
+      <g text-anchor="middle">
+        <rect x="30" y="60" width="180" height="140" rx="14" fill="#f4f6fb" stroke="#9aa3b8" stroke-width="2"/>
+        <text x="120" y="92" font-size="17" font-weight="700">Dev</text>
+        <text x="120" y="118" font-size="13">Yazılımcılar</text>
+        <text x="120" y="136" font-size="13">kodu yazıp dener</text>
+        <text x="120" y="180" font-size="12" fill="#5d6782" font-style="italic">masa başı okuma</text>
+
+        <rect x="250" y="60" width="180" height="140" rx="14" fill="#f4f6fb" stroke="#9aa3b8" stroke-width="2"/>
+        <text x="340" y="92" font-size="17" font-weight="700">Test / QA</text>
+        <text x="340" y="118" font-size="13">Test ekibi</text>
+        <text x="340" y="136" font-size="13">hata arar</text>
+        <text x="340" y="180" font-size="12" fill="#5d6782" font-style="italic">provalar</text>
+
+        <rect x="470" y="60" width="180" height="140" rx="14" fill="#f4f6fb" stroke="#9aa3b8" stroke-width="2"/>
+        <text x="560" y="92" font-size="17" font-weight="700">UAT</text>
+        <text x="560" y="118" font-size="13">İş birimi onay verir:</text>
+        <text x="560" y="136" font-size="13">"İstediğimiz bu mu?"</text>
+        <text x="560" y="180" font-size="12" fill="#5d6782" font-style="italic">davetlilerle genel prova</text>
+
+        <rect x="730" y="60" width="230" height="140" rx="14" fill="#eaf8f1" stroke="#20a46b" stroke-width="2.5"/>
+        <text x="845" y="92" font-size="17" font-weight="700">Prod</text>
+        <text x="845" y="118" font-size="13">Gerçek müşteriler</text>
+        <text x="845" y="136" font-size="13">ve çalışanlar</text>
+        <text x="845" y="180" font-size="12" fill="#5d6782" font-style="italic">gala gecesi</text>
+      </g>
+      <g stroke="#4a5470" stroke-width="2.5">
+        <line x1="212" y1="130" x2="246" y2="130" marker-end="url(#o5)"/>
+        <line x1="432" y1="130" x2="466" y2="130" marker-end="url(#o5)"/>
+        <line x1="652" y1="130" x2="726" y2="130" marker-end="url(#o5)"/>
+      </g>
+      <line x1="845" y1="202" x2="845" y2="240" stroke="#7c4dff" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#o5)"/>
+      <text x="860" y="226" font-size="12" fill="#7c4dff">kopya</text>
+      <rect x="730" y="245" width="230" height="80" rx="14" fill="#f3eeff" stroke="#7c4dff" stroke-width="2" stroke-dasharray="7 5"/>
+      <text x="845" y="276" text-anchor="middle" font-size="17" font-weight="700">DR</text>
+      <text x="845" y="300" text-anchor="middle" font-size="13">Prod giderse devreye girer</text>
+      <text x="845" y="316" text-anchor="middle" font-size="12" fill="#5d6782" font-style="italic">yedek salon</text>
+      <text x="30" y="260" font-size="14" font-weight="700">Neden önemli?</text>
+      <text x="30" y="284" font-size="13" fill="#4a5470">Müşteri "Cognos kullanıyoruz" dediğinde genelde tek bir Cognos yok:</text>
+      <text x="30" y="304" font-size="13" fill="#4a5470">prod'da, test'te, belki UAT ve DR'da birer tane var.</text>
+      <text x="30" y="324" font-size="13" fill="#4a5470">Her birinin sunucusu ayrı, lisansı da ayrı hesaplanabilir.</text>
+    </svg>
+  </div>
+
+  <!-- 6 -->
+  <div class="kart">
+    <h2>6. Cognos bir bankada nasıl dağıtılır?</h2>
+    <p>Cognos'un dört parçası, geçen haftaki katmanlara birebir oturuyor.</p>
+    <svg viewBox="0 0 1000 440" role="img" aria-label="Cognos dağılımı">
+      <defs>
+        <marker id="c6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5470"/></marker>
+      </defs>
+      <!-- prod -->
+      <rect x="20" y="20" width="640" height="400" rx="16" fill="#f7fbf9" stroke="#20a46b" stroke-width="2"/>
+      <text x="40" y="48" font-size="16" font-weight="700" fill="#167a50">PROD · VMware cluster'ında 3 VM</text>
+      <text x="340" y="80" text-anchor="middle" font-size="14" fill="#5d6782">Kullanıcıların tarayıcısı</text>
+      <line x1="340" y1="88" x2="340" y2="108" stroke="#4a5470" stroke-width="2" marker-end="url(#c6)"/>
+      <rect x="220" y="112" width="240" height="62" rx="12" fill="#eef4ff" stroke="#3d7bfd" stroke-width="2"/>
+      <text x="340" y="138" text-anchor="middle" font-size="15" font-weight="700">VM 1 · Gateway</text>
+      <text x="340" y="158" text-anchor="middle" font-size="12" fill="#5d6782">8 vCPU · istekleri karşılar</text>
+      <g stroke="#4a5470" stroke-width="2">
+        <line x1="290" y1="174" x2="190" y2="210" marker-end="url(#c6)"/>
+        <line x1="390" y1="174" x2="490" y2="210" marker-end="url(#c6)"/>
+      </g>
+      <rect x="50" y="214" width="270" height="92" rx="12" fill="#eaf8f1" stroke="#20a46b" stroke-width="2"/>
+      <text x="185" y="240" text-anchor="middle" font-size="15" font-weight="700">VM 2 · 8 vCPU</text>
+      <text x="185" y="262" text-anchor="middle" font-size="13">Application tier (raporları çalıştırır)</text>
+      <text x="185" y="282" text-anchor="middle" font-size="13">Content Manager <tspan font-weight="700" fill="#167a50">(aktif)</tspan></text>
+      <rect x="360" y="214" width="270" height="92" rx="12" fill="#eaf8f1" stroke="#20a46b" stroke-width="2"/>
+      <text x="495" y="240" text-anchor="middle" font-size="15" font-weight="700">VM 3 · 8 vCPU</text>
+      <text x="495" y="262" text-anchor="middle" font-size="13">Application tier (raporları çalıştırır)</text>
+      <text x="495" y="282" text-anchor="middle" font-size="13">Content Manager <tspan font-weight="700" fill="#b06a00">(yedek)</tspan></text>
+      <g stroke="#4a5470" stroke-width="2">
+        <line x1="185" y1="306" x2="300" y2="345" marker-end="url(#c6)"/>
+        <line x1="495" y1="306" x2="380" y2="345" marker-end="url(#c6)"/>
+      </g>
+      <rect x="200" y="349" width="280" height="56" rx="12" fill="#f3eeff" stroke="#7c4dff" stroke-width="2"/>
+      <text x="340" y="373" text-anchor="middle" font-size="15" font-weight="700">Content store</text>
+      <text x="340" y="392" text-anchor="middle" font-size="12" fill="#5d6782">bankanın mevcut Db2'sinde ayrı bir veritabanı</text>
+
+      <!-- test -->
+      <rect x="690" y="20" width="290" height="250" rx="16" fill="#f4f6fb" stroke="#9aa3b8" stroke-width="2"/>
+      <text x="710" y="48" font-size="16" font-weight="700" fill="#5d6782">TEST · 1 VM</text>
+      <rect x="720" y="70" width="230" height="180" rx="12" fill="#fff" stroke="#9aa3b8" stroke-width="2"/>
+      <text x="835" y="96" text-anchor="middle" font-size="15" font-weight="700">VM 1 · 4 vCPU</text>
+      <g font-size="13" text-anchor="middle">
+        <rect x="740" y="110" width="190" height="26" rx="6" fill="#eef4ff"/><text x="835" y="128">Gateway</text>
+        <rect x="740" y="142" width="190" height="26" rx="6" fill="#eaf8f1"/><text x="835" y="160">Application tier</text>
+        <rect x="740" y="174" width="190" height="26" rx="6" fill="#eaf8f1"/><text x="835" y="192">Content Manager</text>
+        <rect x="740" y="206" width="190" height="26" rx="6" fill="#f3eeff"/><text x="835" y="224">Content store</text>
+      </g>
+
+      <!-- katman lejantı -->
+      <text x="690" y="305" font-size="14" font-weight="700">Katmanlar</text>
+      <rect x="690" y="318" width="20" height="20" rx="4" fill="#eef4ff" stroke="#3d7bfd"/><text x="720" y="333" font-size="13">Web katmanı: kapı</text>
+      <rect x="690" y="346" width="20" height="20" rx="4" fill="#eaf8f1" stroke="#20a46b"/><text x="720" y="361" font-size="13">Uygulama katmanı: beyin</text>
+      <rect x="690" y="374" width="20" height="20" rx="4" fill="#f3eeff" stroke="#7c4dff"/><text x="720" y="389" font-size="13">Veritabanı katmanı: hafıza</text>
+    </svg>
+    <div class="aciklama">Prod distributed: bir VM giderse raporlar çalışmaya devam eder. Test standalone: kapalı kalsa kimse bir şey kaybetmez. Gelecek haftanın sorusu: Bu kurulum kaç lisans eder?</div>
+  </div>
+
+  <!-- 7 -->
+  <div class="kart">
+    <h2>7. Müşteri senaryosu</h2>
+    <div class="soz">"5 yıl önce sizden perpetual lisans aldık. İlk 3 yıl S&amp;S'i ödedik, son 2 yıldır ödemiyoruz. Şimdi yeni versiyona geçmek istiyoruz. Yapabilir miyiz?"<small>Bir bankanın IT müdürü</small></div>
+    <div class="sorular">
+      <b>Çözüm söylemeden önce sor:</b>
+      <ol>
+        <li>Neden yeni versiyona geçmek istiyorsunuz?</li>
+        <li>Kaç lisansınız var, hepsi kullanılıyor mu?</li>
+        <li>Şu an hangi versiyondasınız?</li>
+        <li>Bütçeniz tek seferlik mi, yıllık mı onaylanıyor?</li>
+        <li>Önümüzdeki yıllarda cloud'a geçmeyi düşünüyor musunuz?</li>
+      </ol>
+    </div>
+    <div class="dort">
+      <div class="kutu turuncu"><div class="etiket">Seçenek 1</div><h3>Reinstatement</h3>Geçmiş 2 yılın karşılığını ve reinstatement bedelini ödeyip S&amp;S'e geri dönmek.<div class="bos">Artısı? Eksisi?</div></div>
+      <div class="kutu yesil"><div class="etiket">Seçenek 2</div><h3>Sadece kullanılanlar</h3>Bütün lisanslar yerine sadece kullanılanlar için reinstatement.<div class="bos">Artısı? Eksisi?</div></div>
+      <div class="kutu mavi"><div class="etiket">Seçenek 3</div><h3>Subscription'a geçiş</h3>Eski perpetual lisansı bırakıp süreli lisansa geçmek.<div class="bos">Artısı? Eksisi?</div></div>
+      <div class="kutu kirmizi"><div class="etiket">Seçenek 4</div><h3>Hiçbir şey yapmamak</h3>Eski versiyonda kalmaya devam etmek.<div class="bos">Artısı? Eksisi?</div></div>
+    </div>
+  </div>
+
+  <!-- 8 -->
+  <div class="kart">
+    <h2>8. CFO'nun sorusu: 5 yılda hangisi ucuz?</h2>
+    <p>Cevap bir rakam değil, bir formül.</p>
+    <div class="iki">
+      <div class="kutu yesil">
+        <div class="etiket">Perpetual · 5 yıl</div>
+        <div class="formul">L + 4 × S</div>
+        L = lisans bedeli (ilk yıl S&amp;S dahil)<br>S = yıllık S&amp;S yenileme
+      </div>
+      <div class="kutu mavi">
+        <div class="etiket">Subscription · 5 yıl</div>
+        <div class="formul">5 × A</div>
+        A = yıllık subscription bedeli (S&amp;S dahil)
+      </div>
+    </div>
+    <svg viewBox="0 0 1000 400" role="img" aria-label="Başabaş grafiği" style="margin-top:20px">
+      <defs>
+        <marker id="g8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5470"/></marker>
+      </defs>
+      <line x1="70" y1="340" x2="950" y2="340" stroke="#4a5470" stroke-width="2" marker-end="url(#g8)"/>
+      <line x1="70" y1="340" x2="70" y2="40" stroke="#4a5470" stroke-width="2" marker-end="url(#g8)"/>
+      <text x="40" y="60" font-size="13" fill="#4a5470" transform="rotate(-90 40 60)" text-anchor="end">Toplam maliyet</text>
+      <text x="940" y="368" font-size="13" fill="#4a5470" text-anchor="end">Yıl</text>
+      <g font-size="13" text-anchor="middle" fill="#4a5470">
+        <text x="120" y="362">1</text><text x="280" y="362">2</text><text x="440" y="362">3</text>
+        <text x="600" y="362">4</text><text x="760" y="362">5</text><text x="900" y="362">6</text>
+      </g>
+      <polyline points="120,220 280,198 440,176 600,154 760,132 900,113" fill="none" stroke="#20a46b" stroke-width="4"/>
+      <polyline points="120,286 280,242 440,198 600,154 760,110 900,71" fill="none" stroke="#3d7bfd" stroke-width="4"/>
+      <g fill="#20a46b"><circle cx="120" cy="220" r="5"/><circle cx="280" cy="198" r="5"/><circle cx="440" cy="176" r="5"/><circle cx="760" cy="132" r="5"/><circle cx="900" cy="113" r="5"/></g>
+      <g fill="#3d7bfd"><circle cx="120" cy="286" r="5"/><circle cx="280" cy="242" r="5"/><circle cx="440" cy="198" r="5"/><circle cx="760" cy="110" r="5"/><circle cx="900" cy="71" r="5"/></g>
+      <circle cx="600" cy="154" r="10" fill="#fff" stroke="#e08a00" stroke-width="3"/>
+      <line x1="600" y1="166" x2="600" y2="338" stroke="#e08a00" stroke-width="2" stroke-dasharray="5 4"/>
+      <text x="612" y="190" font-size="14" font-weight="700" fill="#b06a00">başabaş noktası</text>
+      <text x="130" y="168" font-size="14" font-weight="700" fill="#167a50">Perpetual: başta büyük ödeme</text>
+      <text x="130" y="310" font-size="14" font-weight="700" fill="#1f4fc4">Subscription: başta düşük</text>
+      <text x="770" y="60" font-size="13" fill="#1f4fc4">her yıl aynı tutar</text>
+      <text x="780" y="155" font-size="13" fill="#167a50">sonra küçük yıllık S&amp;S</text>
+      <rect x="140" y="40" width="300" height="52" rx="10" fill="#f4f6fb"/>
+      <text x="290" y="62" text-anchor="middle" font-size="13" fill="#4a5470">Temsili grafik, gerçek fiyat değil.</text>
+      <text x="290" y="80" text-anchor="middle" font-size="13" fill="#4a5470">Kesişme noktası ürüne ve fiyata göre kayar.</text>
+    </svg>
+    <div class="aciklama">Kısa vadede subscription genelde avantajlı, çünkü baştaki büyük ödeme yok. Uzun vadede perpetual avantajlı hale gelebilir. CFO'ya sorulacak soru: "Bu yazılımı kaç yıl kullanacaksınız ve bütçeniz nasıl onaylanıyor?"</div>
+  </div>
+</div>
+</body>
+</html>
