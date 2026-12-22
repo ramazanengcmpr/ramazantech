@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IaC, CI/CD ve HashiCorp</title>
+<style>
+  body { margin: 0; background: #f4f6fb; color: #1c2333; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .sayfa { max-width: 1080px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1 { margin: 0 0 4px; font-size: 28px; }
+  .alt { color: #5d6782; margin: 0 0 28px; }
+  .kart { background: #fff; border: 1px solid #dfe4ef; border-radius: 16px; padding: 22px; margin-bottom: 26px; }
+  h2 { margin: 0 0 6px; font-size: 20px; }
+  .kart > p { margin: 0 0 14px; color: #4a5470; }
+  svg { width: 100%; height: auto; display: block; }
+  svg text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  svg .kod, svg .kod text { font-family: ui-monospace, Menlo, Consolas, monospace; white-space: pre; }
+  .iki { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 760px) { .iki { grid-template-columns: 1fr; } }
+  .grup { border-radius: 14px; padding: 16px; border: 2px solid; }
+  .grup h3 { margin: 0 0 12px; font-size: 18px; }
+  .grup .ing { font-size: 13px; color: #5d6782; font-weight: 400; display: block; }
+  .urun { background: #fff; border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; border: 1px solid #e3e7f0; }
+  .urun b { display: inline-block; min-width: 100px; }
+  .urun .yildiz { white-space: nowrap; font-size: 12px; font-weight: 700; color: #b06a00; background: #fff6e5; border-radius: 6px; padding: 1px 7px; margin-left: 6px; }
+  .altyapi { background: #f3eeff; border-color: #7c4dff; }
+  .guvenlik { background: #eef4ff; border-color: #3d7bfd; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; margin-top: 20px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e3e7f0; vertical-align: top; }
+  td:first-child { font-weight: 700; color: #4a5470; width: 26%; }
+  th.c { background: #f4f6fb; }
+  th.h { background: #f3eeff; color: #5a2fd1; }
+  th.e { background: #eef4ff; color: #1f4fc4; }
+  .tablo-baslik { margin: 22px 0 0; font-size: 17px; }
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <h1>IaC, CI/CD ve HashiCorp</h1>
+  <p class="alt">Hari için görseller · @ramazantech</p>
+
+  <!-- 1 -->
+  <div class="kart">
+    <h2>1. Elle kurulum ve kodla kurulum</h2>
+    <p>Usta tarifle mi çalışsın, mimari projeyle mi?</p>
+    <svg viewBox="0 0 1000 370" role="img" aria-label="Elle kurulum ve IaC">
+      <defs>
+        <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5470"/></marker>
+      </defs>
+      <!-- sol -->
+      <rect x="20" y="20" width="460" height="330" rx="16" fill="#fdf3f2" stroke="#c0392b" stroke-width="2"/>
+      <text x="250" y="52" text-anchor="middle" font-size="17" font-weight="700" fill="#c0392b">Elle kurulum</text>
+      <circle cx="105" cy="96" r="17" fill="#c9d0e0"/>
+      <rect x="83" y="117" width="44" height="40" rx="14" fill="#c9d0e0"/>
+      <text x="105" y="180" text-anchor="middle" font-size="13">Sistem yöneticisi</text>
+      <rect x="195" y="74" width="255" height="92" rx="8" fill="#fff6c2" stroke="#e0b000"/>
+      <text x="322" y="98" text-anchor="middle" font-size="14" font-weight="700">Kurulum notu (47 adım)</text>
+      <text x="322" y="122" text-anchor="middle" font-size="13">12. adım: 443 portunu aç</text>
+      <text x="322" y="142" text-anchor="middle" font-size="13">13. adım: Java'yı kur ... hangisi?</text>
+      <g stroke="#4a5470" stroke-width="2">
+        <line x1="250" y1="190" x2="105" y2="222" marker-end="url(#a1)"/>
+        <line x1="250" y1="190" x2="250" y2="222" marker-end="url(#a1)"/>
+        <line x1="250" y1="190" x2="395" y2="222" marker-end="url(#a1)"/>
+      </g>
+      <g text-anchor="middle" font-size="13">
+        <rect x="45" y="226" width="120" height="82" rx="10" fill="#fff" stroke="#9aa3b8" stroke-width="2"/>
+        <text x="105" y="250" font-size="15" font-weight="700">Test</text>
+        <text x="105" y="272">Java 17</text>
+        <text x="105" y="292">port 443</text>
+        <rect x="190" y="226" width="120" height="82" rx="10" fill="#fff" stroke="#9aa3b8" stroke-width="2"/>
+        <text x="250" y="250" font-size="15" font-weight="700">Prod</text>
+        <text x="250" y="272" fill="#c0392b" font-weight="700">Java 21</text>
+        <text x="250" y="292" fill="#c0392b" font-weight="700">port 443, 8080</text>
+        <rect x="335" y="226" width="120" height="82" rx="10" fill="#fff" stroke="#9aa3b8" stroke-width="2"/>
+        <text x="395" y="250" font-size="15" font-weight="700">DR</text>
+        <text x="395" y="272">Java 17</text>
+        <text x="395" y="292" fill="#c0392b" font-weight="700">port ?</text>
+      </g>
+      <text x="250" y="334" text-anchor="middle" font-size="13" fill="#c0392b">Üç ortam, üç farklı sonuç. Kim neyi değiştirdi, bilinmiyor.</text>
+
+      <!-- sağ -->
+      <rect x="520" y="20" width="460" height="330" rx="16" fill="#eef9f3" stroke="#20a46b" stroke-width="2"/>
+      <text x="750" y="52" text-anchor="middle" font-size="17" font-weight="700" fill="#167a50">Kodla kurulum (IaC)</text>
+      <path d="M690,70 L765,70 L785,90 L785,165 L690,165 Z" fill="#fff" stroke="#20a46b" stroke-width="2"/>
+      <path d="M765,70 L765,90 L785,90" fill="none" stroke="#20a46b" stroke-width="2"/>
+      <g stroke="#c9d0e0" stroke-width="5" stroke-linecap="round">
+        <line x1="704" y1="102" x2="760" y2="102"/><line x1="704" y1="118" x2="772" y2="118"/>
+        <line x1="704" y1="134" x2="750" y2="134"/><line x1="704" y1="150" x2="766" y2="150"/>
+      </g>
+      <text x="737" y="183" text-anchor="middle" font-size="14" font-weight="700">altyapi.tf</text>
+      <text x="800" y="122" font-size="14" fill="#167a50" class="kod">terraform apply</text>
+      <g stroke="#4a5470" stroke-width="2">
+        <line x1="750" y1="192" x2="605" y2="222" marker-end="url(#a1)"/>
+        <line x1="750" y1="192" x2="750" y2="222" marker-end="url(#a1)"/>
+        <line x1="750" y1="192" x2="895" y2="222" marker-end="url(#a1)"/>
+      </g>
+      <g text-anchor="middle" font-size="13">
+        <rect x="545" y="226" width="120" height="82" rx="10" fill="#fff" stroke="#20a46b" stroke-width="2"/>
+        <text x="605" y="250" font-size="15" font-weight="700">Test</text>
+        <text x="605" y="272">Java 21</text>
+        <text x="605" y="292">port 443</text>
+        <rect x="690" y="226" width="120" height="82" rx="10" fill="#fff" stroke="#20a46b" stroke-width="2"/>
+        <text x="750" y="250" font-size="15" font-weight="700">Prod</text>
+        <text x="750" y="272">Java 21</text>
+        <text x="750" y="292">port 443</text>
+        <rect x="835" y="226" width="120" height="82" rx="10" fill="#fff" stroke="#20a46b" stroke-width="2"/>
+        <text x="895" y="250" font-size="15" font-weight="700">DR</text>
+        <text x="895" y="272">Java 21</text>
+        <text x="895" y="292">port 443</text>
+      </g>
+      <text x="750" y="334" text-anchor="middle" font-size="13" fill="#167a50">Aynı dosya, aynı sonuç. Her değişiklik dosyada görünür.</text>
+    </svg>
+  </div>
+
+  <!-- 2 -->
+  <div class="kart">
+    <h2>2. Sen bunu zaten kullandın: Codespace dosyası</h2>
+    <p>Lab ortamın repodaki küçük bir dosyadan kuruldu.</p>
+    <svg viewBox="0 0 1000 320" role="img" aria-label="devcontainer.json">
+      <rect x="20" y="20" width="520" height="280" rx="12" fill="#1e2433"/>
+      <text x="40" y="50" font-size="13" fill="#8b95ad" class="kod">devcontainer.json (kısaltılmış)</text>
+      <g font-size="14" class="kod" fill="#e6e9f2" xml:space="preserve">
+        <text x="40" y="84">{</text>
+        <text x="40" y="112">  <tspan fill="#9fc3ff">"image"</tspan>: <tspan fill="#9fe0b8">"python:3.12"</tspan>,</text>
+        <text x="40" y="140">  <tspan fill="#9fc3ff">"features"</tspan>: { <tspan fill="#9fe0b8">"node"</tspan>: {} },</text>
+        <text x="40" y="168">  <tspan fill="#9fc3ff">"postCreateCommand"</tspan>:</text>
+        <text x="40" y="192">    <tspan fill="#9fe0b8">"pip install -r requirements.txt"</tspan>,</text>
+        <text x="40" y="220">  <tspan fill="#9fc3ff">"forwardPorts"</tspan>: [<tspan fill="#ffc56b">8000</tspan>]</text>
+        <text x="40" y="248">}</text>
+      </g>
+      <g stroke="#9aa3b8" stroke-width="2" fill="none">
+        <path d="M300,107 L600,74"/>
+        <path d="M360,135 L600,122"/>
+        <path d="M470,180 L600,170"/>
+        <path d="M300,215 L600,218"/>
+      </g>
+      <g font-size="14">
+        <rect x="600" y="54" width="380" height="40" rx="9" fill="#eef4ff" stroke="#3d7bfd"/>
+        <text x="616" y="79">Hangi bilgisayar: <tspan font-weight="700">Linux + Python 3.12</tspan></text>
+        <rect x="600" y="102" width="380" height="40" rx="9" fill="#eef4ff" stroke="#3d7bfd"/>
+        <text x="616" y="127">Ek araç: <tspan font-weight="700">Node</tspan></text>
+        <rect x="600" y="150" width="380" height="40" rx="9" fill="#eef4ff" stroke="#3d7bfd"/>
+        <text x="616" y="175">Açılınca çalışacak komut: <tspan font-weight="700">kütüphaneleri kur</tspan></text>
+        <rect x="600" y="198" width="380" height="40" rx="9" fill="#eef4ff" stroke="#3d7bfd"/>
+        <text x="616" y="223">Açılacak kapı: <tspan font-weight="700">8000 (panel)</tspan></text>
+      </g>
+      <rect x="600" y="254" width="380" height="46" rx="9" fill="#eaf8f1" stroke="#20a46b"/>
+      <text x="790" y="282" text-anchor="middle" font-size="14" fill="#167a50" font-weight="700">GitHub dosyayı okudu, ortamı kendisi kurdu</text>
+    </svg>
+  </div>
+
+  <!-- 3 -->
+  <div class="kart">
+    <h2>3. Bir Terraform dosyası neye benzer?</h2>
+    <p>Hari'nin sorusu: "3 sunucu, 1 load balancer, 1 veritabanı olsun."</p>
+    <svg viewBox="0 0 1000 420" role="img" aria-label="Terraform dosyası ve sonucu">
+      <defs>
+        <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5470"/></marker>
+      </defs>
+      <rect x="20" y="20" width="570" height="380" rx="12" fill="#1e2433"/>
+      <rect x="32" y="66" width="5" height="84" rx="2" fill="#20a46b"/>
+      <rect x="32" y="161" width="5" height="84" rx="2" fill="#3d7bfd"/>
+      <rect x="32" y="256" width="5" height="105" rx="2" fill="#7c4dff"/>
+      <g font-size="13.5" class="kod" fill="#e6e9f2" xml:space="preserve">
+        <text x="50" y="48" fill="#8b95ad"># 3 sunucu, 1 load balancer, 1 veritabanı</text>
+        <text x="50" y="82"><tspan fill="#c3a6ff">resource</tspan> <tspan fill="#9fe0b8">"aws_instance"</tspan> <tspan fill="#9fe0b8">"web"</tspan> {</text>
+        <text x="50" y="103">  count         = <tspan fill="#ffc56b">3</tspan></text>
+        <text x="50" y="124">  instance_type = <tspan fill="#9fe0b8">"t3.medium"</tspan></text>
+        <text x="50" y="145">}</text>
+        <text x="50" y="177"><tspan fill="#c3a6ff">resource</tspan> <tspan fill="#9fe0b8">"aws_lb"</tspan> <tspan fill="#9fe0b8">"giris"</tspan> {</text>
+        <text x="50" y="198">  load_balancer_type = <tspan fill="#9fe0b8">"application"</tspan></text>
+        <text x="50" y="219">  subnets            = var.subnetler</text>
+        <text x="50" y="240">}</text>
+        <text x="50" y="272"><tspan fill="#c3a6ff">resource</tspan> <tspan fill="#9fe0b8">"aws_db_instance"</tspan> <tspan fill="#9fe0b8">"veritabani"</tspan> {</text>
+        <text x="50" y="293">  engine            = <tspan fill="#9fe0b8">"postgres"</tspan></text>
+        <text x="50" y="314">  instance_class    = <tspan fill="#9fe0b8">"db.t3.medium"</tspan></text>
+        <text x="50" y="335">  allocated_storage = <tspan fill="#ffc56b">100</tspan></text>
+        <text x="50" y="356">}</text>
+        <text x="50" y="386" fill="#8b95ad"># kısaltılmış örnek</text>
+      </g>
+
+      <rect x="620" y="20" width="360" height="380" rx="16" fill="#fffaf0" stroke="#e08a00" stroke-width="2" stroke-dasharray="8 5"/>
+      <text x="640" y="48" font-size="15" font-weight="700" fill="#b06a00">AWS</text>
+      <rect x="700" y="66" width="200" height="50" rx="10" fill="#eef4ff" stroke="#3d7bfd" stroke-width="2"/>
+      <text x="800" y="96" text-anchor="middle" font-size="14" font-weight="700">Load balancer</text>
+      <g stroke="#4a5470" stroke-width="2">
+        <line x1="760" y1="116" x2="690" y2="162" marker-end="url(#a3)"/>
+        <line x1="800" y1="116" x2="800" y2="162" marker-end="url(#a3)"/>
+        <line x1="840" y1="116" x2="910" y2="162" marker-end="url(#a3)"/>
+      </g>
+      <g text-anchor="middle" font-size="13" font-weight="700">
+        <rect x="640" y="166" width="100" height="56" rx="10" fill="#eaf8f1" stroke="#20a46b" stroke-width="2"/><text x="690" y="199">Sunucu 1</text>
+        <rect x="750" y="166" width="100" height="56" rx="10" fill="#eaf8f1" stroke="#20a46b" stroke-width="2"/><text x="800" y="199">Sunucu 2</text>
+        <rect x="860" y="166" width="100" height="56" rx="10" fill="#eaf8f1" stroke="#20a46b" stroke-width="2"/><text x="910" y="199">Sunucu 3</text>
+      </g>
+      <g stroke="#4a5470" stroke-width="2">
+        <line x1="690" y1="222" x2="770" y2="276" marker-end="url(#a3)"/>
+        <line x1="800" y1="222" x2="800" y2="276" marker-end="url(#a3)"/>
+        <line x1="910" y1="222" x2="830" y2="276" marker-end="url(#a3)"/>
+      </g>
+      <path d="M740,288 L740,348 A60,14 0 0 0 860,348 L860,288" fill="#f3eeff" stroke="#7c4dff" stroke-width="2"/>
+      <ellipse cx="800" cy="288" rx="60" ry="14" fill="#f3eeff" stroke="#7c4dff" stroke-width="2"/>
+      <text x="800" y="328" text-anchor="middle" font-size="14" font-weight="700">Veritabanı</text>
+    </svg>
+  </div>
+
+  <!-- 4 -->
+  <div class="kart">
+    <h2>4. Terraform'un üç adımı: yaz, planla, uygula</h2>
+    <p>Örnek: Sunucu sayısını 3'ten 5'e çıkarıyoruz.</p>
+    <svg viewBox="0 0 1000 380" role="img" aria-label="Write plan apply">
+      <defs>
+        <marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5470"/></marker>
+      </defs>
+      <g text-anchor="middle">
+        <rect x="30" y="30" width="270" height="140" rx="14" fill="#eef4ff" stroke="#3d7bfd" stroke-width="2"/>
+        <text x="165" y="62" font-size="17" font-weight="700">1. Yaz</text>
+        <text x="165" y="88" font-size="13">Dosyada tek satır değişir:</text>
+        <text x="165" y="118" font-size="15" class="kod">count = <tspan fill="#c0392b" text-decoration="line-through">3</tspan> <tspan fill="#167a50" font-weight="700">5</tspan></text>
+
+        <rect x="365" y="30" width="270" height="140" rx="14" fill="#fff6e5" stroke="#e08a00" stroke-width="2"/>
+        <text x="500" y="62" font-size="17" font-weight="700">2. Planla</text>
+        <text x="500" y="88" font-size="13">Önce ne olacağını gösterir:</text>
+        <text x="500" y="114" font-size="14" class="kod" fill="#167a50" font-weight="700">+ 2 sunucu eklenecek</text>
+        <text x="500" y="136" font-size="14" class="kod">~ 0 değişecek</text>
+        <text x="500" y="158" font-size="14" class="kod">- 0 silinecek</text>
+
+        <rect x="700" y="30" width="270" height="140" rx="14" fill="#eaf8f1" stroke="#20a46b" stroke-width="2"/>
+        <text x="835" y="62" font-size="17" font-weight="700">3. Uygula</text>
+        <text x="835" y="88" font-size="13">Onaydan sonra kurar</text>
+        <g fill="#20a46b">
+          <rect x="752" y="108" width="26" height="26" rx="5"/><rect x="786" y="108" width="26" height="26" rx="5"/><rect x="820" y="108" width="26" height="26" rx="5"/>
+          <rect x="854" y="108" width="26" height="26" rx="5" fill="#7ad3a6"/><rect x="888" y="108" width="26" height="26" rx="5" fill="#7ad3a6"/>
+        </g>
+        <text x="835" y="156" font-size="13">5 sunucu hazır</text>
+      </g>
+      <g stroke="#4a5470" stroke-width="2.5">
+        <line x1="302" y1="100" x2="361" y2="100" marker-end="url(#a4)"/>
+        <line x1="637" y1="100" x2="696" y2="100" marker-end="url(#a4)"/>
+      </g>
+      <text x="667" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#b06a00">onay</text>
+
+      <text x="500" y="222" text-anchor="middle" font-size="15" font-weight="700">Plan bu farkı nasıl buluyor?</text>
+      <g text-anchor="middle">
+        <rect x="60" y="244" width="250" height="110" rx="14" fill="#eef4ff" stroke="#3d7bfd" stroke-width="2"/>
+        <text x="185" y="272" font-size="15" font-weight="700">İstenen</text>
+        <text x="185" y="292" font-size="12" fill="#5d6782">dosyada yazan</text>
+        <g fill="#3d7bfd"><rect x="118" y="308" width="22" height="22" rx="4"/><rect x="145" y="308" width="22" height="22" rx="4"/><rect x="172" y="308" width="22" height="22" rx="4"/><rect x="199" y="308" width="22" height="22" rx="4"/><rect x="226" y="308" width="22" height="22" rx="4"/></g>
+        <text x="345" y="310" font-size="34" font-weight="700" fill="#4a5470">−</text>
+        <rect x="380" y="244" width="250" height="110" rx="14" fill="#f4f6fb" stroke="#9aa3b8" stroke-width="2"/>
+        <text x="505" y="272" font-size="15" font-weight="700">Mevcut</text>
+        <text x="505" y="292" font-size="12" fill="#5d6782">state dosyası: Terraform'un defteri</text>
+        <g fill="#9aa3b8"><rect x="466" y="308" width="22" height="22" rx="4"/><rect x="494" y="308" width="22" height="22" rx="4"/><rect x="522" y="308" width="22" height="22" rx="4"/></g>
+        <text x="665" y="310" font-size="34" font-weight="700" fill="#4a5470">=</text>
+        <rect x="700" y="244" width="250" height="110" rx="14" fill="#fff6e5" stroke="#e08a00" stroke-width="2"/>
+        <text x="825" y="272" font-size="15" font-weight="700">Plan</text>
+        <text x="825" y="292" font-size="12" fill="#5d6782">sadece fark kurulur</text>
+        <text x="782" y="328" font-size="20" font-weight="700" fill="#167a50">+</text>
+        <g fill="#7ad3a6"><rect x="796" y="308" width="22" height="22" rx="4"/><rect x="824" y="308" width="22" height="22" rx="4"/></g>
+      </g>
+    </svg>
+  </div>
+
+  <!-- 5 -->
+  <div class="kart">
+    <h2>5. Tek araç, birçok platform</h2>
+    <p>Her platform için Terraform'a bir provider takılır, priz adaptörü gibi.</p>
+    <svg viewBox="0 0 1000 380" role="img" aria-label="Terraform providerları">
+      <g stroke="#c9d0e0" stroke-width="2">
+        <line x1="500" y1="190" x2="155" y2="80"/><line x1="500" y1="190" x2="385" y2="80"/>
+        <line x1="500" y1="190" x2="615" y2="80"/><line x1="500" y1="190" x2="845" y2="80"/>
+        <line x1="500" y1="190" x2="155" y2="300"/><line x1="500" y1="190" x2="385" y2="300"/>
+        <line x1="500" y1="190" x2="615" y2="300"/><line x1="500" y1="190" x2="845" y2="300"/>
+      </g>
+      <g text-anchor="middle" font-size="14" font-weight="700">
+        <rect x="60" y="30" width="190" height="50" rx="10" fill="#fff6e5" stroke="#e08a00" stroke-width="2"/><text x="155" y="60">AWS</text>
+        <rect x="290" y="30" width="190" height="50" rx="10" fill="#eef4ff" stroke="#3d7bfd" stroke-width="2"/><text x="385" y="60">Microsoft Azure</text>
+        <rect x="520" y="30" width="190" height="50" rx="10" fill="#eaf8f1" stroke="#20a46b" stroke-width="2"/><text x="615" y="60">Google Cloud</text>
+        <rect x="750" y="30" width="190" height="50" rx="10" fill="#eef4ff" stroke="#1f4fc4" stroke-width="2"/><text x="845" y="60">IBM Cloud</text>
+        <rect x="60" y="300" width="190" height="50" rx="10" fill="#f4f6fb" stroke="#9aa3b8" stroke-width="2"/><text x="155" y="330">VMware vSphere</text>
+        <rect x="290" y="300" width="190" height="50" rx="10" fill="#fdecea" stroke="#c0392b" stroke-width="2"/><text x="385" y="330">Red Hat OpenShift</text>
+        <rect x="520" y="300" width="190" height="50" rx="10" fill="#f4f6fb" stroke="#9aa3b8" stroke-width="2"/><text x="615" y="330">GitHub</text>
+        <rect x="750" y="300" width="190" height="50" rx="10" fill="#f4f6fb" stroke="#9aa3b8" stroke-width="2"/><text x="845" y="330">Cloudflare</text>
+      </g>
+      <rect x="370" y="148" width="260" height="84" rx="14" fill="#f3eeff" stroke="#7c4dff" stroke-width="3"/>
+      <text x="500" y="182" text-anchor="middle" font-size="20" font-weight="700" fill="#5a2fd1">Terraform</text>
+      <text x="500" y="208" text-anchor="middle" font-size="13">aynı dil, aynı adımlar</text>
+      <text x="40" y="186" font-size="13" fill="#5d6782">Bulut</text>
+      <text x="40" y="204" font-size="13" fill="#5d6782">ve on-prem</text>
+      <text x="960" y="186" text-anchor="end" font-size="13" fill="#5d6782">Registry'de</text>
+      <text x="960" y="204" text-anchor="end" font-size="13" fill="#5d6782">binlerce provider</text>
+    </svg>
+  </div>
+
+  <!-- 6 -->
+  <div class="kart">
+    <h2>6. Terraform ve Ansible: kim ne yapar?</h2>
+    <p>Biri binayı yapar, diğeri içini döşer.</p>
+    <svg viewBox="0 0 1000 370" role="img" aria-label="Terraform ve Ansible">
+      <defs>
+        <marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5470"/></marker>
+      </defs>
+      <!-- boş bina -->
+      <polygon points="110,140 240,60 370,140" fill="none" stroke="#7c4dff" stroke-width="3"/>
+      <rect x="130" y="140" width="220" height="140" fill="none" stroke="#7c4dff" stroke-width="3"/>
+      <rect x="160" y="170" width="50" height="40" fill="none" stroke="#7c4dff" stroke-width="2" stroke-dasharray="5 4"/>
+      <rect x="270" y="170" width="50" height="40" fill="none" stroke="#7c4dff" stroke-width="2" stroke-dasharray="5 4"/>
+      <rect x="215" y="225" width="50" height="55" fill="none" stroke="#7c4dff" stroke-width="2" stroke-dasharray="5 4"/>
+      <text x="240" y="314" text-anchor="middle" font-size="17" font-weight="700" fill="#5a2fd1">Terraform binayı yapar</text>
+      <text x="240" y="338" text-anchor="middle" font-size="13">sunucu, network, disk, load balancer</text>
+      <text x="240" y="358" text-anchor="middle" font-size="12" fill="#5d6782">HashiCorp · kurulum günü</text>
+
+      <line x1="420" y1="190" x2="575" y2="190" stroke="#4a5470" stroke-width="3" marker-end="url(#a6)"/>
+      <text x="497" y="178" text-anchor="middle" font-size="14" font-weight="700" fill="#4a5470">sonra</text>
+
+      <!-- döşenmiş bina -->
+      <polygon points="630,140 760,60 890,140" fill="#fdecea" stroke="#c0392b" stroke-width="3"/>
+      <rect x="650" y="140" width="220" height="140" fill="#fdecea" stroke="#c0392b" stroke-width="3"/>
+      <rect x="680" y="170" width="50" height="40" fill="#ffe9a8" stroke="#c0392b" stroke-width="2"/>
+      <rect x="790" y="170" width="50" height="40" fill="#ffe9a8" stroke="#c0392b" stroke-width="2"/>
+      <rect x="735" y="225" width="50" height="55" fill="#e7b9b3" stroke="#c0392b" stroke-width="2"/>
+      <rect x="664" y="252" width="56" height="20" rx="6" fill="#c0392b" opacity=".75"/>
+      <line x1="820" y1="226" x2="820" y2="270" stroke="#c0392b" stroke-width="3"/>
+      <circle cx="820" cy="222" r="9" fill="#ffd24d" stroke="#c0392b" stroke-width="2"/>
+      <text x="760" y="314" text-anchor="middle" font-size="17" font-weight="700" fill="#c0392b">Ansible içini döşer</text>
+      <text x="760" y="338" text-anchor="middle" font-size="13">yazılım kurar, ayar yapar, yama geçer</text>
+      <text x="760" y="358" text-anchor="middle" font-size="12" fill="#5d6782">Red Hat · her gün</text>
+    </svg>
+  </div>
+
+  <!-- 7 -->
+  <div class="kart">
+    <h2>7. CI/CD: kodun üretim bandı</h2>
+    <p>Yazılımcı kodu gönderir, gerisi bant üzerinde otomatik ilerler.</p>
+    <svg viewBox="0 0 1000 380" role="img" aria-label="CI/CD pipeline">
+      <defs>
+        <marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5470"/></marker>
+        <marker id="a7r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+      </defs>
+      <path d="M20,64 L20,52 L554,52 L554,64" fill="none" stroke="#3d7bfd" stroke-width="2"/>
+      <text x="287" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#1f4fc4">CI · Continuous Integration</text>
+      <text x="287" y="46" text-anchor="middle" font-size="12" fill="#5d6782">her kod değişikliği otomatik kontrol edilir</text>
+      <path d="M572,64 L572,52 L968,52 L968,64" fill="none" stroke="#20a46b" stroke-width="2"/>
+      <text x="770" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#167a50">CD · Continuous Delivery</text>
+      <text x="770" y="46" text-anchor="middle" font-size="12" fill="#5d6782">kontrolden geçen kod otomatik yüklenir</text>
+
+      <g text-anchor="middle">
+        <rect x="20" y="90" width="120" height="76" rx="12" fill="#f4f6fb" stroke="#9aa3b8" stroke-width="2"/>
+        <text x="80" y="122" font-size="13" font-weight="700">Kod</text><text x="80" y="140" font-size="13" font-weight="700">gönderildi</text>
+        <rect x="158" y="90" width="120" height="76" rx="12" fill="#eef4ff" stroke="#3d7bfd" stroke-width="2"/>
+        <text x="218" y="132" font-size="13" font-weight="700">Derleme</text>
+        <rect x="296" y="90" width="120" height="76" rx="12" fill="#eef4ff" stroke="#3d7bfd" stroke-width="2"/>
+        <text x="356" y="122" font-size="13" font-weight="700">Otomatik</text><text x="356" y="140" font-size="13" font-weight="700">testler</text>
+        <rect x="434" y="90" width="120" height="76" rx="12" fill="#eef4ff" stroke="#3d7bfd" stroke-width="2"/>
+        <text x="494" y="122" font-size="13" font-weight="700">Güvenlik</text><text x="494" y="140" font-size="13" font-weight="700">taraması</text>
+        <rect x="572" y="90" width="120" height="76" rx="12" fill="#eaf8f1" stroke="#20a46b" stroke-width="2"/>
+        <text x="632" y="122" font-size="13" font-weight="700">Test ortamına</text><text x="632" y="140" font-size="13" font-weight="700">yükle</text>
+        <rect x="710" y="90" width="120" height="76" rx="12" fill="#fff6e5" stroke="#e08a00" stroke-width="2"/>
+        <text x="770" y="122" font-size="13" font-weight="700">Onay</text><text x="770" y="140" font-size="11" fill="#5d6782">insan ya da kural</text>
+        <rect x="848" y="90" width="120" height="76" rx="12" fill="#eaf8f1" stroke="#20a46b" stroke-width="2.5"/>
+        <text x="908" y="122" font-size="13" font-weight="700">Prod'a</text><text x="908" y="140" font-size="13" font-weight="700">yükle</text>
+      </g>
+      <g stroke="#4a5470" stroke-width="2">
+        <line x1="141" y1="128" x2="155" y2="128" marker-end="url(#a7)"/>
+        <line x1="279" y1="128" x2="293" y2="128" marker-end="url(#a7)"/>
+        <line x1="417" y1="128" x2="431" y2="128" marker-end="url(#a7)"/>
+        <line x1="555" y1="128" x2="569" y2="128" marker-end="url(#a7)"/>
+        <line x1="693" y1="128" x2="707" y2="128" marker-end="url(#a7)"/>
+        <line x1="831" y1="128" x2="845" y2="128" marker-end="url(#a7)"/>
+      </g>
+      <path d="M356,168 L356,212 L80,212 L80,172" fill="none" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#a7r)"/>
+      <text x="218" y="236" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">Test kırıldı: bant durur, kod yazılımcıya geri döner</text>
+
+      <rect x="20" y="268" width="534" height="90" rx="12" fill="#eef4ff"/>
+      <text x="40" y="296" font-size="14" font-weight="700" fill="#1f4fc4">CI araçları</text>
+      <text x="40" y="320" font-size="14">GitHub Actions, GitLab CI, Jenkins,</text>
+      <text x="40" y="342" font-size="14">OpenShift Pipelines</text>
+      <rect x="572" y="268" width="396" height="90" rx="12" fill="#eaf8f1"/>
+      <text x="592" y="296" font-size="14" font-weight="700" fill="#167a50">CD araçları</text>
+      <text x="592" y="320" font-size="14">Argo CD (OpenShift GitOps),</text>
+      <text x="592" y="342" font-size="14">GitHub Actions, GitLab CI</text>
+    </svg>
+  </div>
+
+  <!-- 8 -->
+  <div class="kart">
+    <h2>8. Vault: şifreler nerede duruyor?</h2>
+    <p>Otel kartı gibi: kısa süreli verilir, çıkışta çalışmaz, her giriş kayda geçer.</p>
+    <svg viewBox="0 0 1000 390" role="img" aria-label="Vault öncesi ve sonrası">
+      <defs>
+        <marker id="a8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5470"/></marker>
+      </defs>
+      <rect x="20" y="20" width="410" height="350" rx="16" fill="#fdf3f2" stroke="#c0392b" stroke-width="2"/>
+      <text x="225" y="50" text-anchor="middle" font-size="17" font-weight="700" fill="#c0392b">Vault'tan önce</text>
+      <rect x="45" y="70" width="360" height="54" rx="10" fill="#1e2433"/>
+      <text x="62" y="103" font-size="15" class="kod" fill="#e6e9f2">db_sifre = <tspan fill="#ff8a7a">"Banka123!"</tspan></text>
+      <text x="225" y="142" text-anchor="middle" font-size="12" fill="#5d6782">kodun içinde</text>
+      <rect x="45" y="156" width="170" height="54" rx="10" fill="#eaf8f1" stroke="#20a46b"/>
+      <text x="130" y="188" text-anchor="middle" font-size="14" font-weight="700">sifreler.xlsx</text>
+      <rect x="235" y="156" width="170" height="54" rx="10" fill="#eef4ff" stroke="#3d7bfd"/>
+      <text x="320" y="188" text-anchor="middle" font-size="14" font-weight="700">e-postada şifre</text>
+      <g font-size="14" fill="#c0392b">
+        <text x="50" y="256">✗  Aynı şifre yıllarca kullanılıyor</text>
+        <text x="50" y="286">✗  Kimin aldığı bilinmiyor</text>
+        <text x="50" y="316">✗  Kod sızarsa şifre de sızar</text>
+        <text x="50" y="346">✗  Çalışan ayrılınca şifre onda kalıyor</text>
+      </g>
+
+      <rect x="460" y="20" width="520" height="350" rx="16" fill="#f7f3ff" stroke="#7c4dff" stroke-width="2"/>
+      <text x="720" y="50" text-anchor="middle" font-size="17" font-weight="700" fill="#5a2fd1">Vault ile</text>
+      <rect x="480" y="78" width="130" height="64" rx="12" fill="#fff" stroke="#9aa3b8" stroke-width="2"/>
+      <text x="545" y="106" text-anchor="middle" font-size="13" font-weight="700">Ödeme</text>
+      <text x="545" y="124" text-anchor="middle" font-size="13" font-weight="700">uygulaması</text>
+      <rect x="700" y="70" width="120" height="80" rx="12" fill="#7c4dff"/>
+      <rect x="745" y="92" width="30" height="24" rx="4" fill="#fff"/>
+      <path d="M751,92 L751,84 A9,9 0 0 1 769,84 L769,92" fill="none" stroke="#fff" stroke-width="3"/>
+      <text x="760" y="138" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Vault</text>
+      <path d="M880,84 L880,136 A45,11 0 0 0 970,136 L970,84" fill="#eaf8f1" stroke="#20a46b" stroke-width="2"/>
+      <ellipse cx="925" cy="84" rx="45" ry="11" fill="#eaf8f1" stroke="#20a46b" stroke-width="2"/>
+      <text x="925" y="120" text-anchor="middle" font-size="13" font-weight="700">Veritabanı</text>
+      <g stroke="#4a5470" stroke-width="2">
+        <line x1="612" y1="98" x2="696" y2="98" marker-end="url(#a8)"/>
+        <line x1="698" y1="124" x2="614" y2="124" marker-end="url(#a8)"/>
+      </g>
+      <g font-size="13" font-weight="700" fill="#5a2fd1" text-anchor="middle">
+        <circle cx="655" cy="84" r="10" fill="#fff" stroke="#7c4dff"/><text x="655" y="89">1</text>
+        <circle cx="655" cy="142" r="10" fill="#fff" stroke="#7c4dff"/><text x="655" y="147">2</text>
+      </g>
+      <path d="M545,144 L545,196 L925,196 L925,152" fill="none" stroke="#4a5470" stroke-width="2" marker-end="url(#a8)"/>
+      <circle cx="735" cy="196" r="10" fill="#fff" stroke="#7c4dff"/>
+      <text x="735" y="201" text-anchor="middle" font-size="13" font-weight="700" fill="#5a2fd1">3</text>
+      <g font-size="14">
+        <text x="485" y="248"><tspan font-weight="700" fill="#5a2fd1">1 </tspan> Uygulama kim olduğunu kanıtlar</text>
+        <text x="485" y="276"><tspan font-weight="700" fill="#5a2fd1">2 </tspan> Vault ona 1 saatlik şifre üretir</text>
+        <text x="485" y="304"><tspan font-weight="700" fill="#5a2fd1">3 </tspan> Uygulama bu şifreyle veritabanına bağlanır</text>
+        <text x="485" y="332"><tspan font-weight="700" fill="#5a2fd1">4 </tspan> 1 saat dolunca şifre geçersiz olur</text>
+        <text x="485" y="356" font-size="13" fill="#5d6782">Her adım denetim kaydına yazılır.</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- 9 -->
+  <div class="kart">
+    <h2>9. Hepsi birlikte</h2>
+    <p>Yazılımcının gönderdiği koddan prod'da çalışan uygulamaya.</p>
+    <svg viewBox="0 0 1000 400" role="img" aria-label="Uçtan uca zincir">
+      <defs>
+        <marker id="a9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5470"/></marker>
+        <marker id="a9p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c4dff"/></marker>
+      </defs>
+      <g text-anchor="middle" font-size="13" font-weight="700" fill="#4a5470">
+        <circle cx="90" cy="40" r="13" fill="#fff" stroke="#9aa3b8"/><text x="90" y="45">1</text>
+        <circle cx="254" cy="40" r="13" fill="#fff" stroke="#9aa3b8"/><text x="254" y="45">2</text>
+        <circle cx="418" cy="40" r="13" fill="#fff" stroke="#9aa3b8"/><text x="418" y="45">3</text>
+        <circle cx="582" cy="40" r="13" fill="#fff" stroke="#9aa3b8"/><text x="582" y="45">4</text>
+        <circle cx="746" cy="40" r="13" fill="#fff" stroke="#9aa3b8"/><text x="746" y="45">5</text>
+        <circle cx="910" cy="40" r="13" fill="#fff" stroke="#9aa3b8"/><text x="910" y="45">6</text>
+      </g>
+      <g text-anchor="middle">
+        <rect x="20" y="66" width="140" height="96" rx="12" fill="#f4f6fb" stroke="#9aa3b8" stroke-width="2"/>
+        <text x="90" y="98" font-size="14" font-weight="700">Yazılımcı</text>
+        <text x="90" y="120" font-size="12">kodu Git'e</text><text x="90" y="136" font-size="12">gönderir</text>
+        <rect x="184" y="66" width="140" height="96" rx="12" fill="#f4f6fb" stroke="#9aa3b8" stroke-width="2"/>
+        <text x="254" y="98" font-size="14" font-weight="700">CI</text>
+        <text x="254" y="120" font-size="12">test ve güvenlik</text><text x="254" y="136" font-size="12">taraması</text>
+        <rect x="348" y="66" width="140" height="96" rx="12" fill="#f3eeff" stroke="#7c4dff" stroke-width="2.5"/>
+        <text x="418" y="98" font-size="14" font-weight="700">Terraform</text>
+        <text x="418" y="120" font-size="12">sunucu ve</text><text x="418" y="136" font-size="12">network kurar</text>
+        <rect x="512" y="66" width="140" height="96" rx="12" fill="#fdecea" stroke="#c0392b" stroke-width="2.5"/>
+        <text x="582" y="98" font-size="14" font-weight="700">Ansible</text>
+        <text x="582" y="120" font-size="12">sunucuların</text><text x="582" y="136" font-size="12">içini ayarlar</text>
+        <rect x="676" y="66" width="140" height="96" rx="12" fill="#fdecea" stroke="#c0392b" stroke-width="2.5"/>
+        <text x="746" y="98" font-size="14" font-weight="700">Argo CD</text>
+        <text x="746" y="120" font-size="12">uygulamayı</text><text x="746" y="136" font-size="12">OpenShift'e yükler</text>
+        <rect x="840" y="66" width="140" height="96" rx="12" fill="#eaf8f1" stroke="#20a46b" stroke-width="2.5"/>
+        <text x="910" y="98" font-size="14" font-weight="700">Prod</text>
+        <text x="910" y="120" font-size="12">müşteriler</text><text x="910" y="136" font-size="12">kullanıyor</text>
+      </g>
+      <g stroke="#4a5470" stroke-width="2">
+        <line x1="161" y1="114" x2="181" y2="114" marker-end="url(#a9)"/>
+        <line x1="325" y1="114" x2="345" y2="114" marker-end="url(#a9)"/>
+        <line x1="489" y1="114" x2="509" y2="114" marker-end="url(#a9)"/>
+        <line x1="653" y1="114" x2="673" y2="114" marker-end="url(#a9)"/>
+        <line x1="817" y1="114" x2="837" y2="114" marker-end="url(#a9)"/>
+      </g>
+      <g stroke="#7c4dff" stroke-width="2" stroke-dasharray="6 4">
+        <line x1="254" y1="246" x2="254" y2="166" marker-end="url(#a9p)"/>
+        <line x1="418" y1="246" x2="418" y2="166" marker-end="url(#a9p)"/>
+        <line x1="582" y1="246" x2="582" y2="166" marker-end="url(#a9p)"/>
+        <line x1="746" y1="246" x2="746" y2="166" marker-end="url(#a9p)"/>
+      </g>
+      <text x="262" y="210" font-size="12" fill="#5a2fd1">şifre</text>
+      <text x="426" y="210" font-size="12" fill="#5a2fd1">bulut anahtarı</text>
+      <text x="590" y="210" font-size="12" fill="#5a2fd1">sunucu şifresi</text>
+      <text x="754" y="210" font-size="12" fill="#5a2fd1">sertifika</text>
+      <rect x="184" y="250" width="632" height="62" rx="12" fill="#7c4dff"/>
+      <text x="500" y="278" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">Vault</text>
+      <text x="500" y="299" text-anchor="middle" font-size="13" fill="#fff">her adıma gereken şifreyi, anahtarı ve sertifikayı verir</text>
+
+      <g font-size="13">
+        <rect x="200" y="346" width="20" height="20" rx="4" fill="#f3eeff" stroke="#7c4dff" stroke-width="2"/><text x="228" y="361">HashiCorp (IBM)</text>
+        <rect x="400" y="346" width="20" height="20" rx="4" fill="#fdecea" stroke="#c0392b" stroke-width="2"/><text x="428" y="361">Red Hat (IBM)</text>
+        <rect x="590" y="346" width="20" height="20" rx="4" fill="#f4f6fb" stroke="#9aa3b8" stroke-width="2"/><text x="618" y="361">Diğer (GitHub, Jenkins...)</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- 10 -->
+  <div class="kart">
+    <h2>10. HashiCorp portföyü</h2>
+    <p>HashiCorp ürünlerini iki aileye ayırıyor.</p>
+    <div class="iki">
+      <div class="grup altyapi">
+        <h3>Altyapı<span class="ing">Infrastructure Lifecycle Management</span></h3>
+        <div class="urun"><b>Terraform</b> altyapıyı koddan kurar <span class="yildiz">en çok satan</span></div>
+        <div class="urun"><b>Packer</b> hazır sunucu imajı (kalıp) üretir</div>
+        <div class="urun"><b>Nomad</b> uygulamaları sunuculara dağıtır</div>
+        <div class="urun"><b>Waypoint</b> yazılımcıya self-servis portal</div>
+      </div>
+      <div class="grup guvenlik">
+        <h3>Güvenlik<span class="ing">Security Lifecycle Management</span></h3>
+        <div class="urun"><b>Vault</b> şifre ve anahtar kasası <span class="yildiz">en çok satan</span></div>
+        <div class="urun"><b>Boundary</b> sunuculara güvenli uzaktan erişim</div>
+        <div class="urun"><b>Consul</b> servisler birbirini bulur, güvenli konuşur</div>
+        <div class="urun"><b>Vault Radar</b> kodda unutulmuş şifreleri bulur</div>
+      </div>
+    </div>
+    <h3 class="tablo-baslik">Terraform'un üç hali</h3>
+    <table>
+      <tr><th></th><th class="c">Community</th><th class="h">HCP Terraform</th><th class="e">Terraform Enterprise</th></tr>
+      <tr><td>Nerede çalışır?</td><td>Yazılımcının bilgisayarında</td><td>HashiCorp'un bulutunda (SaaS)</td><td>Müşterinin kendi ortamında</td></tr>
+      <tr><td>Ücret</td><td>Ücretsiz</td><td>Abonelik</td><td>Abonelik</td></tr>
+      <tr><td>Ekip ve yetki yönetimi</td><td>Yok</td><td>Var</td><td>Var</td></tr>
+      <tr><td>Politika kontrolü, denetim kaydı</td><td>Yok</td><td>Var (pakete göre)</td><td>Var</td></tr>
+      <tr><td>Destek</td><td>Topluluk</td><td>HashiCorp / IBM</td><td>HashiCorp / IBM</td></tr>
+    </table>
+  </div>
+</div>
+</body>
+</html>
